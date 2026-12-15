@@ -69,35 +69,35 @@ export function EvalView() {
             {/* Benchmark Summary Callout */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-xl border border-border/50 bg-card/60 p-4">
-                <span className="font-mono text-[10px] uppercase text-muted-foreground">Highest MRR</span>
+                <span className="font-mono text-[11px] uppercase text-muted-foreground">Highest MRR</span>
                 <p className="mt-1 font-mono text-lg font-semibold text-signal">
                   {bestMrr.toFixed(3)}
                 </p>
-                <span className="font-mono text-[10px] text-muted-foreground">{bestMrrName}</span>
+                <span className="font-mono text-[11px] text-muted-foreground">{bestMrrName}</span>
               </div>
 
               <div className="rounded-xl border border-border/50 bg-card/60 p-4">
-                <span className="font-mono text-[10px] uppercase text-muted-foreground">Top Recall@5</span>
+                <span className="font-mono text-[11px] uppercase text-muted-foreground">Top Recall@5</span>
                 <p className="mt-1 font-mono text-lg font-semibold text-saffron">
                   {pct(bestRecallAt5)}
                 </p>
-                <span className="font-mono text-[10px] text-muted-foreground">Best configuration</span>
+                <span className="font-mono text-[11px] text-muted-foreground">Best configuration</span>
               </div>
 
               <div className="rounded-xl border border-border/50 bg-card/60 p-4">
-                <span className="font-mono text-[10px] uppercase text-muted-foreground">Citation Accuracy</span>
+                <span className="font-mono text-[11px] uppercase text-muted-foreground">Citation Accuracy</span>
                 <p className="mt-1 font-mono text-lg font-semibold text-signal">
                   {pct(citationAccuracy, 0)}
                 </p>
-                <span className="font-mono text-[10px] text-muted-foreground">Full pipeline generation</span>
+                <span className="font-mono text-[11px] text-muted-foreground">Full pipeline generation</span>
               </div>
 
               <div className="rounded-xl border border-border/50 bg-card/60 p-4">
-                <span className="font-mono text-[10px] uppercase text-muted-foreground">Avg Latency</span>
+                <span className="font-mono text-[11px] uppercase text-muted-foreground">Avg Latency</span>
                 <p className="mt-1 font-mono text-lg font-semibold text-foreground">
                   {evalComparison.configurations.hybridRerankerQueryExpansion.performance.avgTotalLatencyMs} ms
                 </p>
-                <span className="font-mono text-[10px] text-muted-foreground">Full Pipeline</span>
+                <span className="font-mono text-[11px] text-muted-foreground">Full Pipeline</span>
               </div>
             </div>
 

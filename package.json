@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-image-variants.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/generate-image-variants.mjs",
     "build": "next build",
+    "postbuild": "node scripts/flatten-rsc-payloads.mjs",
     "start": "next start",
     "lint": "eslint",
     "rag:index": "npx tsx scripts/index-portfolio.ts",
@@ -35,6 +38,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.3.8",
+    "sharp": "^0.35.4",
     "tailwindcss": "^4",
     "tsx": "^4.23.12",
     "typescript": "^5"

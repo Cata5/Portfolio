@@ -26,7 +26,7 @@ export function RAGTrigger() {
         Ask AI
       </span>
 
-      <kbd className="hidden rounded-md border border-border/40 bg-neutral-900/70 px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground transition-colors group-hover:text-signal sm:inline-block">
+      <kbd className="hidden rounded-md border border-border/40 bg-neutral-900/70 px-1.5 py-0.5 font-mono text-[11px] uppercase text-muted-foreground transition-colors group-hover:text-signal sm:inline-block">
         {shortcut}
       </kbd>
     </button>

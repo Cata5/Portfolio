@@ -26,16 +26,16 @@ import { UltraShowcase } from "./ultra-showcase";
 type FlagshipId = "cataai-ultra" | "vortex" | "llm-from-scratch";
 
 /** The systems the section promotes - each one has its own stage below. */
-const FLAGSHIPS: { id: FlagshipId; label: string; live?: boolean }[] = [
-  { id: "cataai-ultra", label: "CataAI Ultra", live: true },
+const FLAGSHIPS: { id: FlagshipId; label: string }[] = [
+  { id: "cataai-ultra", label: "CataAI Ultra" },
   { id: "vortex", label: "Vortex" },
-  { id: "llm-from-scratch", label: "CataAI", live: true },
+  { id: "llm-from-scratch", label: "CataAI" },
 ];
 
 /**
  * Flagship Work Section:
  * Promotes key systems, switched by the tab bar:
- * - CataAI Ultra (Flagship 01): Visual LLM Builder (trains any parameter LLM with proper hardware) & Next.js 16 Studio
+ * - CataAI Ultra (Flagship 01): LLM Maker — Tauri 2 desktop, Next.js 16 studio, PyTorch training
  * - Vortex (Flagship 02): Multi-platform in-memory BitTorrent & cloud streaming
  * - CataAI (Flagship 03): 38.1M Romanian Transformer from scratch & 7-stage roadmap
  */
@@ -108,7 +108,7 @@ export function FeaturedProjects() {
     >
       {/* Floating Section Status Badge when Selected in Edit Mode */}
       {isEditing && isSectionSelected && (
-        <div className="pointer-events-none absolute right-6 top-6 z-40 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink shadow-xl shadow-signal/30 animate-in fade-in zoom-in-95 duration-150">
+        <div className="pointer-events-none absolute right-6 top-6 z-40 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-signal-ink shadow-xl shadow-signal/30 animate-in fade-in zoom-in-95 duration-150">
           <Layers className="size-3" />
           <span>Section: Featured System (Editing All Text)</span>
         </div>
@@ -117,7 +117,7 @@ export function FeaturedProjects() {
       <Container className="pt-24 md:pt-36">
         <SectionHeader eyebrow="Featured Work" />
 
-        {/* Flagship switcher - which of the two systems gets the stage below */}
+        {/* Flagship switcher — the selected system gets the stage below */}
         <div
           role="tablist"
           aria-label="Featured systems"
@@ -146,7 +146,7 @@ export function FeaturedProjects() {
               >
                 <span
                   className={cn(
-                    "font-mono text-[10px] font-semibold tracking-wider",
+                    "font-mono text-[11px] font-semibold tracking-wider",
                     selected ? "text-signal" : "text-muted-foreground",
                   )}
                 >
@@ -169,9 +169,18 @@ export function FeaturedProjects() {
                     {tabName}
                   </span>
                 </Editable>
-                {f.live && (
-                  <span className="hidden items-center font-mono text-[9px] uppercase tracking-wider text-saffron sm:inline-flex">
-                    building
+                {project?.status && (
+                  <span
+                    className={cn(
+                      "hidden items-center font-mono text-[11px] uppercase tracking-wider sm:inline-flex",
+                      project.status === "Finished"
+                        ? "text-signal"
+                        : project.status === "Working"
+                          ? "text-saffron"
+                          : "text-muted-foreground",
+                    )}
+                  >
+                    {project.status.toLowerCase()}
                   </span>
                 )}
               </button>
@@ -329,13 +338,17 @@ export function FeaturedProjects() {
                   aria-label={`Go to ${r.label}`}
                   aria-current={i === index}
                   onClick={() => go(i)}
-                  className={cn(
-                    "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
-                    i === index
-                      ? "w-7 bg-signal"
-                      : "w-2 bg-foreground/25 hover:bg-foreground/50",
-                  )}
-                />
+                  className="group grid h-6 w-7 place-items-center cursor-pointer"
+                >
+                  <span
+                    className={cn(
+                      "block h-1.5 rounded-full transition-all duration-300",
+                      i === index
+                        ? "w-7 bg-signal"
+                        : "w-2 bg-foreground/25 group-hover:bg-foreground/50",
+                    )}
+                  />
+                </button>
               ))}
             </div>
 
@@ -360,7 +373,7 @@ export function FeaturedProjects() {
           Platform matrix · architecture · module map · capabilities - all on{" "}
           <ProjectLink
             href={`/projects/${flagship === "cataai-ultra" ? ultra?.id ?? "cataai-ultra" : flagship === "vortex" ? vortex?.id ?? "vortex" : llm?.id ?? "llm-from-scratch"}`}
-            className="text-signal transition-colors hover:text-foreground"
+            className="text-signal underline decoration-signal/40 underline-offset-4 transition-colors hover:text-foreground"
           >
             {flagship === "cataai-ultra" ? "the CataAI Ultra page" : flagship === "vortex" ? "the Vortex page" : "the CataAI page"} →
           </ProjectLink>

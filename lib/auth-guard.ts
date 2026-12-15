@@ -42,6 +42,60 @@ export function verifyAdminAuth(providedSecret: string | null | undefined): bool
   return crypto.timingSafeEqual(a, b);
 }
 
+const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+
+/**
+ * Issues a short-lived bearer token so the browser never has to keep the
+ * admin passphrase. The token is HMAC-signed with the server secret and
+ * expires after eight hours (or immediately when ADMIN_PASSWORD rotates).
+ */
+export function createAdminSessionToken(now = Date.now()): string | null {
+  const secret = resolveAdminPassword();
+  if (!secret) return null;
+
+  const expires = now + SESSION_TTL_MS;
+  const nonce = crypto.randomBytes(18).toString("base64url");
+  const payload = `${expires}.${nonce}`;
+  const signature = crypto
+    .createHmac("sha256", secret)
+    .update(payload)
+    .digest("base64url");
+
+  return `${payload}.${signature}`;
+}
+
+/** Validates a session token without ever accepting the raw passphrase. */
+export function verifyAdminSessionToken(
+  token: string | null | undefined,
+): boolean {
+  if (!token) return false;
+
+  const parts = token.split(".");
+  if (parts.length !== 3) return false;
+  const [expiresRaw, nonce, signature] = parts;
+  if (!expiresRaw || !nonce || !signature) return false;
+
+  const expires = Number(expiresRaw);
+  if (!Number.isSafeInteger(expires) || expires <= Date.now()) return false;
+
+  const secret = resolveAdminPassword();
+  if (!secret) return false;
+
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(`${expiresRaw}.${nonce}`)
+    .digest();
+  let provided: Buffer;
+  try {
+    provided = Buffer.from(signature, "base64url");
+  } catch {
+    return false;
+  }
+
+  if (provided.length !== expected.length) return false;
+  return crypto.timingSafeEqual(provided, expected);
+}
+
 /**
  * Extracts bearer token from the Authorization header of an incoming Request.
  */

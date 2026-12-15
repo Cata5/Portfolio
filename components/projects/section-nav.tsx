@@ -65,7 +65,7 @@ export function SectionNav({ sections }: { sections: SectionAnchor[] }) {
       <ul className="flex gap-1 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <li
           aria-hidden="true"
-          className="shrink-0 pr-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/50 leading-7"
+          className="shrink-0 pr-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground leading-7"
         >
           on this page
         </li>

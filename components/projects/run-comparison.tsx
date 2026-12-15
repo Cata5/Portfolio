@@ -88,7 +88,7 @@ function RunTab({
       <span className="flex items-center gap-2">
         <span
           className={cn(
-            "font-mono text-[10px]",
+            "font-mono text-[11px]",
             selected ? "text-signal" : "text-muted-foreground",
           )}
         >
@@ -96,7 +96,7 @@ function RunTab({
         </span>
         <span
           className={cn(
-            "font-mono text-[10px] uppercase tracking-[0.14em]",
+            "font-mono text-[11px] uppercase tracking-[0.14em]",
             run.tokenizerKind === "bpe" && "text-saffron",
             selected
               ? "text-foreground"
@@ -114,7 +114,7 @@ function RunTab({
       >
         {run.lossEnd.toFixed(2)}
       </span>
-      <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/70">
+      <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
         {run.tokenizerKind === "bpe" ? "final loss · bpe" : "final loss"}
       </span>
     </button>
@@ -147,10 +147,10 @@ function LossChart({
   return (
     <figure className="m-0 overflow-hidden">
       <figcaption className="flex items-baseline justify-between gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           {chartLabel}
         </span>
-        <span className="font-mono text-[10px] tabular-nums text-muted-foreground/70">
+        <span className="font-mono text-[11px] tabular-nums text-muted-foreground/70">
           {active.lossStart.toFixed(2)} → {active.lossEnd.toFixed(4)}
         </span>
       </figcaption>
@@ -315,7 +315,7 @@ function Terminal({
         <span className="size-1.5 rounded-full bg-signal/60" />
         <span className="size-1.5 rounded-full bg-saffron/50" />
         <span className="size-1.5 rounded-full bg-border" />
-        <span className="ml-2 truncate font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="ml-2 truncate font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           {run.file ?? "train"}
         </span>
       </div>
@@ -332,7 +332,7 @@ function Terminal({
           height={700}
           className="w-full object-contain transition-[filter] duration-500 group-hover:brightness-110"
         />
-        <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 border border-border/50 bg-background/80 px-1.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+        <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 border border-border/50 bg-background/80 px-1.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
           <Maximize2 className="size-3" aria-hidden="true" />
           enlarge
         </span>
@@ -450,7 +450,7 @@ export function RunComparison({
 
             <dl className="mt-6 grid gap-x-6 gap-y-3 border-t border-border/40 pt-5 sm:grid-cols-2">
               <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                   Architecture
                 </dt>
                 <dd className="mt-1 text-[13px] font-light leading-relaxed text-foreground/85">
@@ -458,7 +458,7 @@ export function RunComparison({
                 </dd>
               </div>
               <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                   Vocabulary
                 </dt>
                 <dd
@@ -473,7 +473,7 @@ export function RunComparison({
                 </dd>
               </div>
               <div className="min-w-0 sm:col-span-2">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                   Run config
                 </dt>
                 <dd className="mt-1 font-mono text-[12px] leading-relaxed text-foreground/80">
@@ -492,7 +492,7 @@ export function RunComparison({
             className="mt-10 grid gap-6 md:grid-cols-12 md:gap-10"
           >
             <div className="md:col-span-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                 Stage {String(active.n).padStart(2, "0")} · {active.title}
               </p>
               <p className="mt-3 max-w-prose text-[14.5px] leading-relaxed text-foreground/85">
@@ -500,7 +500,7 @@ export function RunComparison({
               </p>
             </div>
             <div className="min-w-0 md:col-span-7">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                 {copy.sampleLabel}
               </p>
               <pre className="max-h-[320px] overflow-auto whitespace-pre-wrap break-words border border-border/40 bg-black/85 p-4 font-mono text-[12.5px] leading-[1.7] text-foreground/90 sm:p-5 sm:text-[13px]">
@@ -509,7 +509,7 @@ export function RunComparison({
             </div>
           </motion.div>
 
-          <p className="mt-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
+          <p className="mt-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground/70">
             <span
               aria-hidden="true"
               className="h-px w-8 bg-border"

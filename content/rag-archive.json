@@ -699,7 +699,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Catalin is currently building CataAI, a generative language model built from first principles using Python and PyTorch [2]. This project is explicitly marked as \"in progress\" and is identified as his most recent development effort [2]."
+          "text": "Catalin's current focus is CataAI Ultra (LLM Maker), a local-first Windows LLM training workstation built with Rust/Tauri 2, Next.js 16 and PyTorch [2]. CataAI v3, his 38.1M-parameter Romanian model, is finished; CataAI Ultra is the active build at v0.1.0 [1]."
         }
       ],
       "sources": [
@@ -712,10 +712,10 @@
       ],
       "actions": [
         {
-          "id": "route-/projects/cataai",
-          "label": "Open /projects/cataai",
+          "id": "route-/projects/cataai-ultra",
+          "label": "Open /projects/cataai-ultra",
           "type": "route",
-          "target": "/projects/cataai"
+          "target": "/projects/cataai-ultra"
         }
       ],
       "recordedMs": 3540
@@ -871,7 +871,7 @@
         },
         {
           "kind": "text",
-          "text": "The project is currently in development as of 2026 [1]."
+          "text": "CataAI v3 is finished as of 2026 [1]."
         }
       ],
       "sources": [
@@ -902,10 +902,10 @@
       ],
       "actions": [
         {
-          "id": "route-/projects/cataai",
-          "label": "Open /projects/cataai",
+          "id": "route-/projects/llm-from-scratch",
+          "label": "Open /projects/llm-from-scratch",
           "type": "route",
-          "target": "/projects/cataai"
+          "target": "/projects/llm-from-scratch"
         }
       ],
       "recordedMs": 12580
@@ -1791,7 +1791,7 @@
         },
         {
           "kind": "text",
-          "text": "While Catalin's flagship project Vortex is noted as the most technically challenging in terms of system architecture (handling 5 storage protocols, custom playback engines, and offline downloads), the documentation explicitly identifies CataAI as the project currently \"In Development\" and focuses on the deep technical challenge of building an LLM from scratch [2]."
+          "text": "While Catalin's flagship project Vortex is noted as the most technically challenging in terms of system architecture (handling 5 storage protocols, custom playback engines, and offline downloads), CataAI v3 is now finished: a 38.1M-parameter Romanian transformer built from scratch and trained end-to-end [2]."
         }
       ],
       "sources": [
@@ -1824,7 +1824,7 @@
       "blocks": [
         {
           "kind": "text",
-          "text": "Catalin's most recent project is CataAI, a generative language model built from first principles in Python and PyTorch, which is currently in development [5].\nThe portfolio structure indicates that \"currently building\" projects are managed via the `data/site.ts` file within the content directory, where CataAI would be listed alongside other active development items [1]. While Vortex is identified as his flagship and most technically challenging project [3], CataAI represents the latest initiative in his portfolio timeline."
+          "text": "Catalin's current focus is CataAI Ultra (LLM Maker), a local-first Windows LLM training workstation built with Rust/Tauri 2, Next.js 16 and PyTorch [5]. CataAI v3, his 38.1M-parameter Romanian transformer, is finished [1]. While Vortex is identified as his flagship and most technically challenging project [3], CataAI Ultra is the active build in his portfolio timeline."
         }
       ],
       "sources": [
@@ -1869,7 +1869,7 @@
           "kind": "bullets",
           "items": [
             "Vortex: A flagship media player application for Android phones/tablets, Android TV, and a Compose Multiplatform desktop client. It features a storage-provider layer supporting 5 protocols (Google Drive OAuth, SMB, SFTP, FTP/FTPS, WebDAV) plus LAN share discovery, custom playback engines (Media3/ExoPlayer and mpv), a YouTube music engine, and offline background download queues [8].",
-            "CataAI: A generative language model built from first principles in Python/PyTorch, currently in development [8].",
+            "CataAI: A 38.1M-parameter Romanian transformer built from first principles in Python/PyTorch; finished in 2026 [8].",
             "Jarvis: An interactive REPL with slash-command palette, real-time autocompletion, instant model hot-swapping across Ollama, GGUF, Transformers, HF Cloud, and OpenAI-compatible endpoints, autonomous tool-use loops, sandboxed execution, and GPU device abstraction [8]."
           ]
         },

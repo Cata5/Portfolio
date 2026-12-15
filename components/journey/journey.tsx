@@ -41,7 +41,7 @@ const CATEGORY_META: Record<JourneyCategory, CategoryMeta> = {
   competitions: {
     label: "Hackathons & Competitions",
     shortLabel: "Hackathons & Contests",
-    description: "UniHack 1st place, InfoEducație silver medals & FIRST Tech Challenge",
+    description: "UniHack 1st place, Code Quest 2nd place, InfoEducație silver medals & FIRST Tech Challenge",
     badgeClass: "text-saffron bg-saffron/10 border-saffron/30",
     dotClass: "bg-saffron",
     glowClass: "shadow-[0_0_16px_var(--color-saffron)]",
@@ -323,7 +323,7 @@ export function Journey() {
                 )}
               >
                 <span>{allBranchesLabel}</span>
-                <span className="text-[11px] opacity-75">({rawJourney.length})</span>
+                <span className="text-[11px]">({rawJourney.length})</span>
               </button>
 
               {(Object.keys(CATEGORY_META) as JourneyCategory[]).map((cat) => {
@@ -345,7 +345,7 @@ export function Journey() {
                     )}
                   >
                     <span>{meta.shortLabel}</span>
-                    <span className="text-[11px] opacity-75">({count})</span>
+                    <span className="text-[11px]">({count})</span>
                   </button>
                 );
               })}

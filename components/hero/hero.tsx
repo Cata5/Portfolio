@@ -196,7 +196,7 @@ export function Hero() {
     >
       {/* Floating Section Status Badge when Selected in Edit Mode */}
       {isEditing && isSectionSelected && (
-        <div className="pointer-events-none absolute right-6 top-6 z-40 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink shadow-xl shadow-signal/30 animate-in fade-in zoom-in-95 duration-150">
+        <div className="pointer-events-none absolute right-6 top-6 z-40 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-signal-ink shadow-xl shadow-signal/30 animate-in fade-in zoom-in-95 duration-150">
           <span>Section: Hero (Editing All Text)</span>
         </div>
       )}
@@ -270,14 +270,14 @@ export function Hero() {
       </div>
 
       {/* Edge labels */}
-      <div className="hero-label absolute right-5 top-20 z-30 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground md:block">
+      <div className="hero-label absolute right-5 top-20 z-30 hidden font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground md:block">
         Portfolio / <CurrentYear />
       </div>
       <a
         href={site.github}
         target="_blank"
         rel="noreferrer"
-        className="hero-side-label absolute left-5 top-1/2 z-30 hidden -translate-y-1/2 items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground lg:flex"
+        className="hero-side-label absolute left-5 top-1/2 z-30 hidden -translate-y-1/2 items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground lg:flex"
         style={{ writingMode: "vertical-rl" }}
       >
         github - cata5

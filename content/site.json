@@ -11,8 +11,8 @@
   "description": "Manu Catalin-Gabriel - Computer & Information Technology (CTI) student at ETTI Bucharest seeking software engineering roles and internships.",
   "currently": {
     "label": "Currently building",
-    "project": "CataAI",
-    "stack": "Python · PyTorch",
-    "status": "v3 active"
+    "project": "CataAI Ultra",
+    "stack": "Rust/Tauri 2 · PyTorch · Next.js 16",
+    "status": "v0.1.0 · installer built"
   }
 }

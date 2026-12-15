@@ -123,6 +123,12 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-signal focus:ring-offset-2 focus:ring-offset-background"
+        >
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -130,7 +136,9 @@ export default function RootLayout({
         <Providers>
           <ScrollProgress />
           <SiteHeader />
-          <main>{children}</main>
+          <main id="main" tabIndex={-1} className="scroll-mt-24 outline-none">
+            {children}
+          </main>
           <Footer />
         </Providers>
       </body>

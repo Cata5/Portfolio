@@ -29,7 +29,7 @@ import type { MlRun } from "@/data/ml";
 import type { RoadmapRun, RoadmapRunsSection, RoadmapStage } from "@/data/roadmap";
 import type { PageSection, SectionType } from "@/data/sections";
 import { ScrollTrigger } from "@/components/motion/gsap";
-import { withBasePath } from "@/lib/base-path";
+import { isGhPages, withBasePath } from "@/lib/base-path";
 
 export type ContentState = {
   site: typeof siteData;
@@ -132,6 +132,17 @@ const EditorContext = createContext<EditorContextValue | null>(null);
 
 const SESSION_AUTH_KEY = "portfolio_admin_auth";
 
+/** Client-side expiry check only; the server still verifies the signature. */
+function hasUnexpiredSessionToken(token: string): boolean {
+  const [expiresRaw, nonce, signature] = token.split(".");
+  const expires = Number(expiresRaw);
+  return (
+    Boolean(expiresRaw && nonce && signature) &&
+    Number.isSafeInteger(expires) &&
+    expires > Date.now()
+  );
+}
+
 // Deep immutable set helper
 function setByPath<T>(obj: T, path: string, value: unknown): T {
   const parts = path.split(".");
@@ -160,9 +171,14 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     try {
       const storedAuth = sessionStorage.getItem(SESSION_AUTH_KEY) === "true";
       const storedSecret = sessionStorage.getItem("portfolio_admin_token") || "";
-      if (storedAuth) {
+      // Only a signed session token is accepted; older builds stored the raw
+      // passphrase here, so those sessions are discarded and re-authenticated.
+      if (storedAuth && hasUnexpiredSessionToken(storedSecret)) {
         setIsAuthenticated(true);
-        if (storedSecret) setAuthSecret(storedSecret);
+        setAuthSecret(storedSecret);
+      } else if (storedAuth) {
+        sessionStorage.removeItem(SESSION_AUTH_KEY);
+        sessionStorage.removeItem("portfolio_admin_token");
       }
     } catch {
       // Ignore
@@ -197,14 +213,33 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   // Keyboard shortcut Ctrl+E / ⌘E to toggle edit mode
   useEffect(() => {
+    // Editing needs the local server for auth + saves. On the static export
+    // the shortcut would only open a dialog that can never succeed.
+    if (isGhPages) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key?.toLowerCase() === "e" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         if (isAuthenticated) {
           setIsEditing((prev) => !prev);
-        } else {
-          setIsAuthModalOpen(true);
+          return;
         }
+
+        // The mount effect restores the token asynchronously. If the shortcut
+        // fires before that effect runs, restore it here instead of asking for
+        // the passphrase again.
+        try {
+          const storedToken = sessionStorage.getItem("portfolio_admin_token") || "";
+          if (hasUnexpiredSessionToken(storedToken)) {
+            setIsAuthenticated(true);
+            setAuthSecret(storedToken);
+            setIsEditing(true);
+            return;
+          }
+        } catch {
+          // Ignore storage failures and fall back to the dialog.
+        }
+
+        setIsAuthModalOpen(true);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -251,25 +286,41 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   );
 
   const unlockWithPassword = useCallback(async (password: string) => {
+    if (isGhPages) {
+      return {
+        success: false,
+        error: "Visual editing is available only when running this site locally.",
+      };
+    }
     try {
       const res = await fetch(withBasePath("/api/auth/verify"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
       });
-      const data = await res.json();
-      if (res.ok && data.success) {
+      const data = (await res.json()) as {
+        success?: boolean;
+        token?: string;
+        error?: string;
+      };
+      if (res.ok && data.success && typeof data.token === "string") {
         setIsAuthenticated(true);
         setIsEditing(true);
         setIsAuthModalOpen(false);
-        setAuthSecret(password);
+        setAuthSecret(data.token);
         try {
           sessionStorage.setItem(SESSION_AUTH_KEY, "true");
-          sessionStorage.setItem("portfolio_admin_token", password);
+          sessionStorage.setItem("portfolio_admin_token", data.token);
         } catch {
           // ignore
         }
         return { success: true };
+      }
+      if (res.ok && data.success) {
+        return {
+          success: false,
+          error: "The server did not issue an editor session. Please try again.",
+        };
       }
       return { success: false, error: data.error || "Incorrect password" };
     } catch {
@@ -291,6 +342,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleEdit = useCallback(() => {
+    if (isGhPages) return;
     if (!isAuthenticated) {
       setIsAuthModalOpen(true);
     } else {

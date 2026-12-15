@@ -26,7 +26,7 @@ export const controlClass =
   "w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-signal/70 focus:outline-none focus:ring-1 focus:ring-signal/30";
 
 export const labelClass =
-  "font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground";
+  "font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground";
 
 export const btnPrimary =
   "inline-flex items-center justify-center gap-1.5 rounded-lg bg-signal px-3 py-1.5 font-mono text-[11px] font-semibold text-signal-ink shadow-sm shadow-signal/20 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
@@ -96,7 +96,7 @@ export function Field({
       <span className="flex items-baseline justify-between gap-2">
         <span className={labelClass}>{label}</span>
         {hint && (
-          <span className="font-mono text-[10px] text-muted-foreground/60">
+          <span className="font-mono text-[11px] text-muted-foreground/60">
             {hint}
           </span>
         )}
@@ -192,7 +192,7 @@ export function ReadoutRow({
           : "text-foreground";
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
         {label}
       </span>
       <span

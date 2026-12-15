@@ -111,7 +111,7 @@ export function MLNotebook() {
                       type="button"
                       onClick={() => setSelectedRunIdx(idx)}
                       className={cn(
-                        "rounded px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors",
+                        "rounded px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors",
                         isSelected
                           ? "bg-foreground/15 text-foreground font-semibold"
                           : "text-muted-foreground hover:bg-muted/30 hover:text-foreground",

@@ -291,13 +291,13 @@ function InteractiveTreeNode({
         </div>
 
         {node.badge && (
-          <span className="rounded bg-signal/10 px-1.5 py-0.2 font-mono text-[9px] uppercase tracking-wider text-signal border border-signal/30 shrink-0">
+          <span className="rounded bg-signal/10 px-1.5 py-0.2 font-mono text-[11px] uppercase tracking-wider text-signal border border-signal/30 shrink-0">
             {node.badge}
           </span>
         )}
 
         {node.note && (
-          <span className="font-mono text-[10px] text-muted-foreground/80 break-words">
+          <span className="font-mono text-[11px] text-muted-foreground/80 break-words">
             - {node.note}
           </span>
         )}
@@ -343,7 +343,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                 <h3 className="font-mono text-sm font-semibold uppercase tracking-wider text-foreground">
                   Engineering Architecture Spec
                 </h3>
-                <span className="rounded border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                <span className="rounded border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                   verified
                 </span>
               </div>
@@ -419,7 +419,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                   <span className="font-mono text-base font-semibold leading-none text-foreground">
                     {s.value}
                   </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground truncate w-full px-1">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground truncate w-full px-1">
                     {s.label}
                   </span>
                 </div>
@@ -492,7 +492,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                     key={row.dimension}
                     className="rounded-xl border border-border/60 bg-card/75 dark:bg-neutral-950/60 p-3.5 space-y-2.5 font-mono text-[11px]"
                   >
-                    <div className="flex items-center gap-2 font-semibold text-saffron uppercase tracking-wider text-[10px] pb-1 border-b border-border/40">
+                    <div className="flex items-center gap-2 font-semibold text-saffron uppercase tracking-wider text-[11px] pb-1 border-b border-border/40">
                       {row.dimension}
                     </div>
                     <div className="space-y-1.5">
@@ -538,13 +538,13 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                       </div>
 
                       <div className="flex items-center gap-2 border-b border-border/40 pb-2 sm:hidden">
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-saffron">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-saffron">
                           {item.layer}
                         </span>
                       </div>
 
                       <div className="min-w-0">
-                        <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-wider text-saffron sm:block">
+                        <span className="hidden font-mono text-[11px] font-semibold uppercase tracking-wider text-saffron sm:block">
                           {item.layer}
                         </span>
                         <p className="mt-1.5 font-mono text-[11px] font-semibold text-foreground">
@@ -553,7 +553,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                         <p className="mt-1.5 text-xs font-light leading-relaxed text-muted-foreground">
                           {item.desc}
                         </p>
-                        <div className="mt-3 flex items-center gap-1.5 font-mono text-[9px] text-emerald-600 dark:text-emerald-400">
+                        <div className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
                           <Check className="size-3" />
                           <span>Verified in source</span>
                         </div>
@@ -564,7 +564,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                           <span
                             key={p}
                             className={cn(
-                              "rounded border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider",
+                              "rounded border px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider",
                               p === "TV"
                                 ? "border-signal/40 bg-signal/10 text-signal"
                                 : p === "PC"
@@ -581,7 +581,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                     {!last && (
                       <div className="flex items-center gap-2 py-1.5 pl-4 sm:pl-10">
                         <span className="h-3 w-px bg-border/40" />
-                        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                           {item.flow}
                         </span>
                         <ChevronDown className="size-3 shrink-0 text-signal/70" />
@@ -669,7 +669,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                     Shared Kotlin Multiplatform Bridge
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
                   100% Code Reuse Across Desktop &amp; Android
                 </span>
               </div>
@@ -712,7 +712,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                         app/ · Android Runtime
                       </span>
                     </div>
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-foreground/70 shrink-0 font-semibold">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/70 shrink-0 font-semibold">
                       139 files
                     </span>
                   </div>
@@ -738,7 +738,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
                         VortexDesktop/shared/ · KMP Engine
                       </span>
                     </div>
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-signal shrink-0 font-semibold">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-signal shrink-0 font-semibold">
                       47 files
                     </span>
                   </div>
@@ -756,7 +756,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
               )}
             </div>
 
-            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground text-center sm:text-left">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground text-center sm:text-left">
               source verified against production repository tree · last audited 2026-08-17
             </p>
           </div>
@@ -784,7 +784,7 @@ export function ArchitectureSpec({ project }: { project: Project }) {
         )}
 
         {/* Footer */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border/40 pt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground min-w-0">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border/40 pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground min-w-0">
           <span className="flex items-center gap-1.5">
             all metrics verified against source · app/ + VortexDesktop/
           </span>

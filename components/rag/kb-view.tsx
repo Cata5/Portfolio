@@ -110,15 +110,15 @@ export function KBView() {
       {/* Stats Cards */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-border/50 bg-card/60 p-4">
-          <span className="font-mono text-[10px] uppercase text-muted-foreground">Indexed Documents</span>
+          <span className="font-mono text-[11px] uppercase text-muted-foreground">Indexed Documents</span>
           <p className="mt-1 font-mono text-xl font-semibold text-foreground">{documents.length}</p>
         </div>
         <div className="rounded-xl border border-border/50 bg-card/60 p-4">
-          <span className="font-mono text-[10px] uppercase text-muted-foreground">Dense & BM25 Chunks</span>
+          <span className="font-mono text-[11px] uppercase text-muted-foreground">Dense & BM25 Chunks</span>
           <p className="mt-1 font-mono text-xl font-semibold text-signal">{status?.counts?.chunks || 0}</p>
         </div>
         <div className="col-span-2 sm:col-span-1 rounded-xl border border-border/50 bg-card/60 p-4">
-          <span className="font-mono text-[10px] uppercase text-muted-foreground">Change Detection</span>
+          <span className="font-mono text-[11px] uppercase text-muted-foreground">Change Detection</span>
           <p className="mt-1 font-mono text-xl font-semibold text-saffron">SHA-256 Incremental</p>
         </div>
       </div>
@@ -138,7 +138,7 @@ export function KBView() {
             <button
               type="button"
               onClick={() => setSearchFilter("")}
-              className="text-[10px] text-muted-foreground hover:text-foreground cursor-pointer"
+              className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
             >
               Clear
             </button>
@@ -172,7 +172,7 @@ export function KBView() {
                 filteredDocs.map((doc) => (
                   <tr key={doc.id} className="hover:bg-muted/30 transition-colors">
                     <td className="p-3">
-                      <span className="rounded bg-muted/60 px-1.5 py-0.5 text-[9px] uppercase font-semibold text-muted-foreground">
+                      <span className="rounded bg-muted/60 px-1.5 py-0.5 text-[11px] uppercase font-semibold text-muted-foreground">
                         {doc.fileType}
                       </span>
                     </td>
@@ -187,15 +187,15 @@ export function KBView() {
                     <td className="p-3 text-right">
                       {doc.status === "failed" ? (
                         <span
-                          className="text-[10px] text-destructive"
+                          className="text-[11px] text-destructive"
                           title={doc.error || "Indexing failed"}
                         >
                           failed
                         </span>
                       ) : doc.status === "stale" || doc.status === "pending" ? (
-                        <span className="text-[10px] text-saffron">{doc.status}</span>
+                        <span className="text-[11px] text-saffron">{doc.status}</span>
                       ) : (
-                        <span className="text-[10px] text-signal">{doc.status}</span>
+                        <span className="text-[11px] text-signal">{doc.status}</span>
                       )}
                     </td>
                     <td className="p-3 text-right">
@@ -204,7 +204,7 @@ export function KBView() {
                         onClick={() => handleDelete(doc.id, doc.title)}
                         disabled={deletingId === doc.id}
                         title="Remove from knowledge base"
-                        className="inline-flex items-center gap-1 rounded border border-border/60 px-2 py-1 text-[10px] text-muted-foreground transition-colors hover:border-destructive hover:text-destructive disabled:opacity-50 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded border border-border/60 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:border-destructive hover:text-destructive disabled:opacity-50 cursor-pointer"
                       >
                         <Trash2 className={`size-3 ${deletingId === doc.id ? "animate-pulse" : ""}`} />
                         {deletingId === doc.id ? "Removing..." : "Remove"}

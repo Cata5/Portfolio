@@ -115,7 +115,7 @@ Evaluated across 17 ground-truth queries covering projects, architecture, ML exp
 
 ## 5. API Endpoints
 
-All **mutating** endpoints require an admin session: `Authorization: Bearer <ADMIN_PASSWORD>`. The read endpoints used by the public chat stay public.
+All **mutating** endpoints require an admin session: exchange `ADMIN_PASSWORD` at `POST /api/auth/verify`, then send the returned short-lived token as `Authorization: Bearer <session-token>`. The read endpoints used by the public chat stay public.
 
 Mutations live on their own POST/DELETE-only subpaths so the public GET route files can stay `force-static` (required by the GitHub Pages export, which blanks request headers — see §7):
 
@@ -169,7 +169,7 @@ npm run rag:archive
 
 ### Admin auth
 - `ADMIN_PASSWORD` gates every mutating RAG route, content save/upload, and the eval suite. In production an unset password **fails closed** (no admin sessions); development falls back to `admin` with a console warning.
-- The console stores the verified password in `sessionStorage` and sends it as `Authorization: Bearer …`.
+- The browser exchanges the passphrase for an 8-hour HMAC-signed session token and stores only that token in `sessionStorage`. The raw passphrase is never persisted, and protected routes reject it as a bearer credential.
 
 ### GitHub Pages static export
 - With `NEXT_PUBLIC_DEPLOY_TARGET=gh-pages`, the four public GET routes (`status`, `config`, `documents`, `models`) are baked at build time by `lib/rag/gh-pages-stubs.ts` into neutral offline payloads — no hardware details, no keys, `isServerConnected: false`. Mutating routes do not exist on the static site.

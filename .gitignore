@@ -23,6 +23,11 @@
 /.next/
 /out/
 
+# derived responsive images (scripts/generate-image-variants.mjs)
+/public/**/*@480w.webp
+/public/**/*@960w.webp
+/public/**/*@1440w.webp
+
 # RAG runtime state (persisted engine config written by the admin console)
 /.rag/
 

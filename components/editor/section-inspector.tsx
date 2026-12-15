@@ -48,7 +48,7 @@ export function SectionInspector({ sectionId, label }: SectionInspectorProps) {
         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-signal">
           Whole Section Selected
         </span>
-        <span className="rounded bg-signal/20 px-2 py-0.5 font-mono text-[10px] text-signal font-bold uppercase">
+        <span className="rounded bg-signal/20 px-2 py-0.5 font-mono text-[11px] text-signal font-bold uppercase">
           {id}
         </span>
       </div>
@@ -534,7 +534,7 @@ function WorkSectionForm({
               {vortex.runtimes?.map((r, i) => (
                 <div key={r.id || i} className="rounded-xl border border-border/60 bg-neutral-900/60 p-2.5 space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-signal font-semibold uppercase shrink-0">{r.device}</span>
+                    <span className="font-mono text-[11px] text-signal font-semibold uppercase shrink-0">{r.device}</span>
                     <input
                       type="text"
                       placeholder="Tab Name (e.g. Android TV)"
@@ -720,7 +720,7 @@ function WorkSectionForm({
 
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2 space-y-1">
-                        <label className="font-mono text-[10px] text-muted-foreground">Title</label>
+                        <label className="font-mono text-[11px] text-muted-foreground">Title</label>
                         <input
                           type="text"
                           value={stage.title || ""}
@@ -729,7 +729,7 @@ function WorkSectionForm({
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="font-mono text-[10px] text-muted-foreground">Status</label>
+                        <label className="font-mono text-[11px] text-muted-foreground">Status</label>
                         <select
                           value={stage.status}
                           onChange={(e) => updateField(`roadmap.stages.${idx}.status`, e.target.value)}
@@ -743,7 +743,7 @@ function WorkSectionForm({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="font-mono text-[10px] text-muted-foreground">Summary</label>
+                      <label className="font-mono text-[11px] text-muted-foreground">Summary</label>
                       <textarea
                         rows={2}
                         value={stage.summary || ""}
@@ -814,7 +814,7 @@ function ProjectsSectionForm({
                   <span className="font-mono text-xs font-semibold text-foreground truncate">
                     {proj.title || "Untitled Project"}
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground">({proj.category})</span>
+                  <span className="font-mono text-[11px] text-muted-foreground">({proj.category})</span>
                 </div>
                 <button
                   type="button"
@@ -925,7 +925,7 @@ function StackSectionForm({
               className="w-full rounded-lg border border-border/60 bg-neutral-900 px-2.5 py-1 font-mono text-[11px] text-muted-foreground"
             />
             <div className="space-y-1">
-              <label className="font-mono text-[10px] text-muted-foreground">Items (comma separated)</label>
+              <label className="font-mono text-[11px] text-muted-foreground">Items (comma separated)</label>
               <TagInput
                 value={grp.items}
                 onChange={(items) => updateField(`skills.skillGroups.${gIdx}.items`, items)}
@@ -1218,7 +1218,7 @@ function JourneySectionForm({
 
         {/* Telemetry Metric inputs */}
         <div className="pt-2 border-t border-border/40 space-y-2">
-          <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider block font-semibold">
+          <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider block font-semibold">
             Telemetry Cards (Span, Hackathons, Robotics, Open Source)
           </span>
           <div className="grid grid-cols-2 gap-2 text-xs">

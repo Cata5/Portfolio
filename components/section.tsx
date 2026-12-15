@@ -75,7 +75,7 @@ export function Section({
     >
       {/* Floating Section Status Badge when Selected in Edit Mode */}
       {isEditing && isSectionSelected && (
-        <div className="pointer-events-none absolute right-4 top-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink shadow-xl shadow-signal/30 animate-in fade-in zoom-in-95 duration-150">
+        <div className="pointer-events-none absolute right-4 top-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-signal-ink shadow-xl shadow-signal/30 animate-in fade-in zoom-in-95 duration-150">
           <span>Section: {eyebrow || id} (Editing All Text)</span>
         </div>
       )}

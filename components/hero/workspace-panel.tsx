@@ -8,7 +8,7 @@ import { useEditor } from "@/components/editor/editor-context";
 function Cell({ k, children }: { k: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+      <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
         {k}
       </dt>
       <dd className="truncate font-mono text-[12px] text-foreground/90">
@@ -34,7 +34,7 @@ export function WorkspacePanel() {
             {currently.label}
           </span>
         </Editable>
-        <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
           active
         </span>
       </div>

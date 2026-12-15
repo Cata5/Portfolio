@@ -193,11 +193,11 @@ export function CyberdeckCliView() {
               <span className="text-signal">$</span>
               <span>{entry.command}</span>
               {entry.badge && (
-                <span className="rounded bg-signal/15 px-1.5 py-0.5 text-[9px] font-bold text-signal">
+                <span className="rounded bg-signal/15 px-1.5 py-0.5 text-[11px] font-bold text-signal">
                   {entry.badge}
                 </span>
               )}
-              <span className="text-[10px] text-muted-foreground ml-auto">{entry.timestamp}</span>
+              <span className="text-[11px] text-muted-foreground ml-auto">{entry.timestamp}</span>
             </div>
 
             {entry.lines.length > 0 && (
@@ -261,11 +261,13 @@ export function CyberdeckCliView() {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type a command or any question (e.g. hardest project)..."
           aria-label="Ask the portfolio archive"
+          data-rag-input
           className="flex-1 bg-transparent font-mono text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
         />
         <button
           type="submit"
           disabled={!input.trim()}
+          aria-label="Execute command"
           className="rounded-lg bg-signal/20 px-3 py-1.5 text-xs font-bold text-signal hover:bg-signal hover:text-signal-ink transition-colors disabled:opacity-30 cursor-pointer"
         >
           EXEC

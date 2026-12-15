@@ -1,20 +1,36 @@
 [
   {
+    "date": "Dec 4, 2026",
+    "category": "competitions",
+    "title": "HACKATHON Code Quest - 2nd Place",
+    "note": "Competed at Code Quest, a 12-hour hackathon organized by POLITEHNICA București through the CAMPUS Research Institute in partnership with Serviciul de Informații Externe. Won 2nd place by building an AI Agent that solves Captchas: a hybrid approach with an orchestrator that routes tasks to specialized expert tools.",
+    "link": "https://hackathon.aimultimedialab.ro/",
+    "location": "Romania, Bucharest",
+    "tags": [
+      "Hackathon",
+      "2nd Place",
+      "AI Agent",
+      "Orchestrator",
+      "Captchas",
+      "LLM"
+    ]
+  },
+  {
     "date": "Nov 2026",
     "category": "main",
-    "title": "CataAI Ultra · Visual LLM Builder",
-    "note": "Built a full-stack Visual LLM Builder & neural architecture studio capable of training any parameter LLM with proper hardware (from 15M on consumer 6GB GPUs up to 7B+ on clusters) - featuring a drag-and-drop React Flow canvas, analytical VRAM estimator, zero-paging engine, and hybrid Muon + AdamW.",
-    "image": "/projects/cataai-ultra/overview.png",
+    "title": "CataAI Ultra · LLM Maker",
+    "note": "Built LLM Maker, a local-first Windows workstation for designing, training, evaluating and exporting small language models: Rust + Tauri 2 desktop shell, Next.js 16 studio, visual Network Studio, percentage-based WSD with Muon + AdamW, binary-memmap datasets, NVML telemetry and a WDDM-aware VRAM guard. 427 Python tests and 14 frontend tests pass.",
+    "image": "/projects/cataai-ultra/network-studio.png",
     "link": "/projects/cataai-ultra",
     "tags": [
-      "Visual LLM Builder",
+      "LLM Maker",
+      "Tauri 2",
+      "Rust",
       "Next.js 16",
       "PyTorch",
-      "React Flow",
-      "Muon",
-      "CUDA",
+      "Muon + AdamW",
       "WDDM",
-      "Any Parameter"
+      "GGUF"
     ]
   },
   {

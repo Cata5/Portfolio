@@ -86,7 +86,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 w-full pt-3 px-3.5 pb-1 md:p-0 bg-transparent md:bg-background/80 md:backdrop-blur-sm pointer-events-none md:pointer-events-auto transition-[background-color,backdrop-filter] duration-200"
+      className="sticky top-0 z-40 w-full pt-3 px-3.5 pb-1 lg:p-0 bg-transparent lg:bg-background/80 lg:backdrop-blur-sm pointer-events-none lg:pointer-events-auto transition-[background-color,backdrop-filter] duration-200"
     >
       <div
         data-header-inner
@@ -94,7 +94,7 @@ export function SiteHeader() {
           "pointer-events-auto mx-auto flex h-12 w-full max-w-[540px] items-center justify-between px-3.5 sm:px-4",
           "rounded-full border border-border/60 bg-background/70 backdrop-blur-xl",
           "shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-black/60 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] dark:ring-1 dark:ring-white/10",
-          "md:h-16 md:max-w-[1120px] md:rounded-none md:border-0 md:bg-transparent md:backdrop-blur-none md:shadow-none md:ring-0 md:px-8",
+          "lg:h-16 lg:max-w-[1120px] lg:rounded-none lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none lg:ring-0 lg:px-8",
         )}
       >
         <div className="flex items-center gap-2 sm:gap-3">
@@ -109,7 +109,7 @@ export function SiteHeader() {
             className="flex items-center"
             aria-label={`${site.name} - back to top`}
           >
-            <span className="text-[14px] md:text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap">
+            <span className="text-[14px] lg:text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap">
               {site.name}
             </span>
           </Link>
@@ -117,7 +117,7 @@ export function SiteHeader() {
           {/* Active section micro-pill indicator on mobile */}
           {currentActive && (
             <span
-              className="hidden min-[420px]:inline-flex md:hidden items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground bg-accent/60 px-2 py-0.5 rounded-full border border-border/40"
+              className="hidden min-[420px]:inline-flex lg:hidden items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground bg-accent/60 px-2 py-0.5 rounded-full border border-border/40"
               aria-label={`Current section: ${currentActive}`}
             >
               {currentActive === "work" ? "projects" : currentActive}
@@ -126,7 +126,7 @@ export function SiteHeader() {
         </div>
 
         <nav
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
           aria-label="Main navigation"
         >
           {links.map((link) => {

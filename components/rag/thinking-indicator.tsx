@@ -121,7 +121,7 @@ export function ThinkingIndicator({
           {isStreaming ? "…" : ""}
         </span>
         {isStreaming && elapsedSec >= 1 && (
-          <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground/60">
+          <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground/60">
             {elapsedSec}s
           </span>
         )}

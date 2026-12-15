@@ -41,7 +41,7 @@ export function Contact() {
             <Reveal delay={0.25}>
               <div className="mt-10 lg:mt-12 space-y-6">
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground/80 mb-1.5">
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-muted-foreground/80 mb-1.5">
                     Email
                   </span>
                   <Magnetic>
@@ -91,8 +91,8 @@ export function Contact() {
                   </Editable>
                 </div>
 
-                <div className="font-mono text-[11px] text-muted-foreground/60">
-                  currently building {site.currently.project.toLowerCase()}
+                <div className="font-mono text-[11px] text-muted-foreground">
+                  currently building {site.currently.project}
                 </div>
               </div>
             </Reveal>

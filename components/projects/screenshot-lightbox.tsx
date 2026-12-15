@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { Project } from "@/data/projects";
+import { withBasePath } from "@/lib/base-path";
 
 /**
  * The lightbox popup, shared by the detail-page screenshot gallery and the
@@ -63,12 +64,15 @@ export function ScreenshotLightbox({
       <div className="relative h-[52vh] w-full min-h-[260px] overflow-hidden bg-black/40 sm:h-[62vh]">
         <Image
           key={src}
-          src={src}
+          src={withBasePath(src)}
           alt={`${project.title} - screenshot ${current + 1}`}
           fill
           sizes="90vw"
           className="object-contain"
           priority
+          // The lightbox is the "view full size" affordance: keep the source
+          // file rather than the responsive grid variant.
+          unoptimized
         />
       </div>
 
@@ -77,7 +81,7 @@ export function ScreenshotLightbox({
           type="button"
           onClick={() => step(-1)}
           disabled={count < 2}
-          aria-label="Previous screenshot"
+          aria-label="Prev screenshot"
           className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft className="size-3.5" aria-hidden="true" />
@@ -105,7 +109,7 @@ export function ScreenshotLightbox({
       </div>
 
       <p
-        className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/60"
+        className="text-center font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground"
         aria-hidden="true"
       >
         {count > 1 ? "← → navigate · " : ""}esc close

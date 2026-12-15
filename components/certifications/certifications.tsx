@@ -83,7 +83,7 @@ export function Certifications() {
                             </a>
                           </>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-signal/30 bg-signal/10 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wide text-signal">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-signal/30 bg-signal/10 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wide text-signal">
                             <CheckCircle2 className="size-3" aria-hidden="true" />
                             Completed
                           </span>
@@ -144,7 +144,7 @@ export function Certifications() {
                               {cert.subtitle}
                             </p>
                           )}
-                          <div className="relative mt-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-3 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
+                          <div className="relative mt-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-3 py-1 font-mono text-[11px] text-muted-foreground backdrop-blur-sm">
                             <CheckCircle2 className="size-3 text-signal" aria-hidden="true" />
                             <span>Coursework Completed · {cert.year}</span>
                           </div>
@@ -156,7 +156,7 @@ export function Certifications() {
                       {cert.tags.map((tag) => (
                         <li
                           key={tag}
-                          className="rounded-full border border-border/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80"
+                          className="rounded-full border border-border/40 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground/80"
                         >
                           {tag}
                         </li>

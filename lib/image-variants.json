@@ -1,0 +1,315 @@
+{
+  "/activities/ftc-national.webp": {
+    "width": 1200,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/activities/unihack-1st.webp": {
+    "width": 1400,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/certificates/ccna.webp": {
+    "width": 1200,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/certificates/ic3.webp": {
+    "width": 1200,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/neuro-shell.png": {
+    "width": 624,
+    "variants": [
+      480
+    ]
+  },
+  "/projects/ai-interface/01-home.webp": {
+    "width": 1440,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/ai-studio/01-home.webp": {
+    "width": 1440,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/aplicatie-teka/02-tablet.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/aplicatie-teka/03-home.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/apps-manager/01-home.webp": {
+    "width": 1440,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/cataai-ultra/dataset-manager.png": {
+    "width": 1919,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/cataai-ultra/evaluation-lab.png": {
+    "width": 1919,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/cataai-ultra/network-studio.png": {
+    "width": 1919,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/cataai-ultra/training-controller.png": {
+    "width": 1919,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/cheltuieli/01-phone.webp": {
+    "width": 900,
+    "variants": [
+      480
+    ]
+  },
+  "/projects/coraltech/01-home.png": {
+    "width": 1440,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/coraltech/01-home.webp": {
+    "width": 1280,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/liceul/01-home.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/liceul/02-noutati.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/liceul/03-profesori.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/liceul/04-orar.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/llm-finetuner/01-home.webp": {
+    "width": 1440,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/llm-from-scratch/ro-phase1-pretrain.png": {
+    "width": 1344,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/llm-from-scratch/run-01-bigram.png": {
+    "width": 983,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/llm-from-scratch/run-02-single-head.png": {
+    "width": 670,
+    "variants": [
+      480
+    ]
+  },
+  "/projects/llm-from-scratch/run-04-multi-head-ff.png": {
+    "width": 772,
+    "variants": [
+      480
+    ]
+  },
+  "/projects/llm-from-scratch/run-05-transformer-blocks.png": {
+    "width": 764,
+    "variants": [
+      480
+    ]
+  },
+  "/projects/neuroshell/01-welcome.webp": {
+    "width": 1528,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/neuroshell/02-help.webp": {
+    "width": 2304,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/neuroshell/03-tools.webp": {
+    "width": 1714,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/neuroshell/04-gpu.webp": {
+    "width": 1528,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/neuroshell/05-model.webp": {
+    "width": 1528,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/omni-studio/01-home.webp": {
+    "width": 1440,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/primarie/01-home.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/primarie/02-dashboard.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/primarie/03-amenzi.webp": {
+    "width": 1600,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/siteauto/01-home.png": {
+    "width": 1440,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/siteauto/01-home.webp": {
+    "width": 1280,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/vortex/01-phone.png": {
+    "width": 1080,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/vortex/01-phone.webp": {
+    "width": 1080,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/projects/vortex/02-tv.webp": {
+    "width": 3840,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/projects/vortex/03-desktop.png": {
+    "width": 602,
+    "variants": [
+      480
+    ]
+  },
+  "/yolo-train.png": {
+    "width": 624,
+    "variants": [
+      480
+    ]
+  }
+}

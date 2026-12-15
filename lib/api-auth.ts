@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { extractBearerToken, verifyAdminAuth } from "@/lib/auth-guard";
+import { extractBearerToken, verifyAdminSessionToken } from "@/lib/auth-guard";
 
 /**
  * Guard for admin-only route handlers. Returns a 401 response when the
@@ -12,7 +12,7 @@ import { extractBearerToken, verifyAdminAuth } from "@/lib/auth-guard";
  */
 export function requireAdminAuth(request: Request): NextResponse | null {
   const token = extractBearerToken(request);
-  if (verifyAdminAuth(token)) return null;
+  if (verifyAdminSessionToken(token)) return null;
   return NextResponse.json(
     { success: false, error: "Unauthorized: admin session required" },
     { status: 401 }

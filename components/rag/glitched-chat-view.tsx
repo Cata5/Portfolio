@@ -200,7 +200,7 @@ export function GlitchedChatView() {
             return (
               <div key={msg.id} className="flex justify-end animate-in fade-in slide-in-from-bottom-2 duration-150">
                 <div className="max-w-[85%] rounded-xl border border-signal/40 bg-signal/15 p-3 text-[13px] text-foreground backdrop-blur-md">
-                  <div className="mb-1 text-[10px] text-signal/80 font-bold tracking-wider">
+                  <div className="mb-1 text-[11px] text-signal/80 font-bold tracking-wider">
                     OPERATOR // {msg.timestamp}
                   </div>
                   <div className="leading-relaxed">{msg.content}</div>
@@ -220,7 +220,7 @@ export function GlitchedChatView() {
                       <GlitchText text={msg.title} speed={15} />
                     </span>
                     {msg.badge && (
-                      <span className="ml-auto rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
+                      <span className="ml-auto rounded bg-amber-500/20 px-1.5 py-0.5 text-[11px] font-bold text-amber-300">
                         {msg.badge}
                       </span>
                     )}
@@ -295,6 +295,7 @@ export function GlitchedChatView() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about a project, the stack, contact..."
             aria-label="Ask the portfolio archive"
+            data-rag-input
             className="w-full rounded-xl border border-border/60 bg-neutral-950/60 px-4 py-2.5 pr-11 font-mono text-xs 2xl:text-[13px] text-foreground placeholder:text-muted-foreground/60 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/50"
           />
           <button
@@ -306,7 +307,7 @@ export function GlitchedChatView() {
             <Send className="size-3.5" />
           </button>
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-[10px] text-muted-foreground/80 px-1">
+        <div className="mt-1.5 flex items-center justify-between text-[11px] text-muted-foreground/80 px-1">
           <span>{themes?.common?.footerHost || "HOST: STATIC GITHUB PAGES"}</span>
           <span>{themes?.common?.footerAction || "ENTER TO QUERY ARCHIVE"}</span>
         </div>

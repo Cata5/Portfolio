@@ -72,6 +72,9 @@ jobs:
       # lib/rag/gh-pages-stubs.ts (no secrets, no live probing). Mutating routes
       # are POST/DELETE-only modules, which the export never evaluates.
 
+      - name: Generate responsive image variants
+        run: node scripts/generate-image-variants.mjs
+
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
 

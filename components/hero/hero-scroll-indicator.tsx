@@ -15,7 +15,7 @@ export function HeroScrollIndicator({ className }: { className?: string }) {
       )}
     >
       <span className="h-px w-10 bg-border/70" aria-hidden="true" />
-      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+      <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
         scroll
       </span>
       <ArrowDown

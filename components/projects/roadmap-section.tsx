@@ -78,10 +78,10 @@ export function RoadmapSection({ id }: { id: string }) {
                     <span
                       className={
                         shipped
-                          ? "font-mono text-[10px] uppercase tracking-[0.16em] text-signal"
+                          ? "font-mono text-[11px] uppercase tracking-[0.16em] text-signal"
                           : current
-                            ? "font-mono text-[10px] uppercase tracking-[0.16em] text-saffron"
-                            : "font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
+                            ? "font-mono text-[11px] uppercase tracking-[0.16em] text-saffron"
+                            : "font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground"
                       }
                     >
                       {shipped ? "shipped" : current ? "building" : "planned"}

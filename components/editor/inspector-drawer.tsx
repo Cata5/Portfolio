@@ -36,7 +36,9 @@ const PROJECT_CATEGORIES: ProjectCategory[] = [
 
 const PROJECT_STATUSES: ProjectStatus[] = [
   "Active",
+  "Working",
   "Completed",
+  "Finished",
   "Experimental",
   "In Development",
   "Archived",
@@ -148,13 +150,13 @@ export function InspectorDrawer() {
                 {/* Drawer Header */}
                 <div className="flex items-center justify-between border-b border-border/60 px-6 py-4">
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                       Inspector
                     </span>
                     <h3 className="truncate text-base font-semibold text-foreground">
                       {selectedField.label}
                     </h3>
-                    <p className="truncate font-mono text-[10px] text-muted-foreground/70">
+                    <p className="truncate font-mono text-[11px] text-muted-foreground/70">
                       {selectedField.path}
                     </p>
                   </div>

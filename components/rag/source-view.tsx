@@ -53,7 +53,7 @@ export function SourceView() {
       {/* Source Metadata Card */}
       <div className="rounded-xl border border-border/50 bg-card/60 p-5 space-y-4">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-saffron">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-saffron">
             Document Title
           </span>
           <h2 className="text-xl font-normal text-foreground mt-0.5">
@@ -63,11 +63,11 @@ export function SourceView() {
 
         <div className="grid grid-cols-2 gap-4 font-mono text-[12px] border-t border-border/40 pt-3">
           <div>
-            <span className="text-muted-foreground uppercase text-[10px]">File Path</span>
+            <span className="text-muted-foreground uppercase text-[11px]">File Path</span>
             <p className="mt-0.5 text-foreground truncate">{selectedCitation.filePath}</p>
           </div>
           <div>
-            <span className="text-muted-foreground uppercase text-[10px]">Section</span>
+            <span className="text-muted-foreground uppercase text-[11px]">Section</span>
             <p className="mt-0.5 text-foreground truncate">{selectedCitation.heading || "Main Content"}</p>
           </div>
         </div>

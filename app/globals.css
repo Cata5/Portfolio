@@ -83,7 +83,7 @@
   --secondary: #f4f4f4;
   --secondary-foreground: #111111;
   --muted: #f4f4f4;
-  --muted-foreground: #6b6b6b;
+  --muted-foreground: #4f4f4f;
   --accent: #f0f0f0;
   --accent-foreground: #111111;
   --destructive: #c0392b;
@@ -93,10 +93,11 @@
   --radius: 0.75rem;
   /* Electric Iris — the single violet accent (Dala) */
   --signal: #8052ff;
+  --signal-text: #5b2bd6;
   --signal-ink: #ffffff;
   --signal-soft: rgba(128, 82, 255, 0.1);
   /* Saffron Spark — emphasis only; deepened for 4.5:1 on white */
-  --saffron: #b45309;
+  --saffron: #92400e;
 }
 
 /*
@@ -124,6 +125,7 @@
   --input: #222222;
   --ring: #8052ff;
   --signal: #8052ff;
+  --signal-text: #a78bfa;
   --signal-ink: #ffffff;
   --signal-soft: rgba(128, 82, 255, 0.14);
   --saffron: #ffb829;
@@ -386,3 +388,12 @@ html[data-cms-editing="true"] .tr-word {
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
 }
+
+/*
+ * Text-only signal shade: keeps violet body copy >= 4.5:1 on both canvas
+ * colors without changing the accent fill used by buttons and the artwork.
+ */
+.text-signal {
+  color: var(--signal-text);
+}
+

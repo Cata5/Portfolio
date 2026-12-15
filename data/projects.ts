@@ -16,6 +16,8 @@ export type ProjectStatus =
   | "Completed"
   | "Experimental"
   | "In Development"
+  | "Working"
+  | "Finished"
   | "Archived";
 
 export type Project = {
@@ -50,7 +52,9 @@ export type Project = {
     label: string;
     device: "phone" | "tv" | "desktop";
     shot: string;
+    badge?: string;
     description?: string;
+    highlights?: string[];
   }[];
   limitations?: string[];
   futureWork?: string[];

@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/container";
 import { MotesField } from "@/components/motes-field";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: false },
+  // Do not inherit the homepage canonical on a 404 response.
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   return (

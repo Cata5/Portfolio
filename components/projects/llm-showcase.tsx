@@ -72,13 +72,13 @@ function StageCard({ stage, stageIndex }: { stage: RoadmapStage; stageIndex: num
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           Stage {stage.n}
           {stage.file ? ` · ${stage.file}` : ""}
         </span>
         <span
           className={cn(
-            "inline-flex items-center font-mono text-[9px] uppercase tracking-wider",
+            "inline-flex items-center font-mono text-[11px] uppercase tracking-wider",
             meta.className,
           )}
         >
@@ -165,7 +165,7 @@ export function LlmShowcase({ project }: { project: Project }) {
           <Reveal delay={0.15}>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <Editable path="roadmap.statusLabel" label="Status Label" inline>
-                <span className="inline-flex items-center font-mono text-[10px] uppercase tracking-[0.16em] text-saffron">
+                <span className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.16em] text-saffron">
                   {currentRoadmap.statusLabel}
                 </span>
               </Editable>
@@ -219,7 +219,7 @@ export function LlmShowcase({ project }: { project: Project }) {
                     key={r.label || rIdx}
                     className="flex flex-col gap-0.5 border-t border-border/40 pt-2.5 first:border-t-0 first:pt-0 sm:flex-row sm:items-baseline sm:gap-3"
                   >
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:w-24 sm:shrink-0">
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground sm:w-24 sm:shrink-0">
                       {r.label}
                     </dt>
                     <dd className="text-[13px] font-light leading-relaxed text-foreground/85">
@@ -286,7 +286,7 @@ export function LlmShowcase({ project }: { project: Project }) {
                           </span>
                           <span
                             className={cn(
-                              "hidden font-mono text-[9px] uppercase tracking-[0.12em] md:block",
+                              "hidden font-mono text-[11px] uppercase tracking-[0.12em] md:block",
                               isSelected ? "text-foreground" : meta.className,
                             )}
                           >

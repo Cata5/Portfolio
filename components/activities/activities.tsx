@@ -37,7 +37,7 @@ function ActivityCard({
           />
           <span
             className={cn(
-              "absolute right-4 top-4 rounded-full border bg-background/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] backdrop-blur-sm",
+              "absolute right-4 top-4 rounded-full border bg-background/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] backdrop-blur-sm",
               typeColor[activity.type] ?? typeColor.Competition,
             )}
           >
@@ -49,7 +49,7 @@ function ActivityCard({
         {!activity.image && (
           <span
             className={cn(
-              "mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em]",
+              "mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em]",
               typeColor[activity.type] ?? typeColor.Competition,
             )}
           >

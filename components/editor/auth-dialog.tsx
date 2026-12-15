@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, Lock, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -14,6 +14,64 @@ export function AuthDialog() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [shake, setShake] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleClose = useCallback(() => {
+    setIsAuthModalOpen(false);
+    setError(null);
+    setPassword("");
+  }, [setIsAuthModalOpen]);
+
+  // The custom overlay needs the dialog contract too: Escape closes, Tab is
+  // trapped inside, focus starts in the passphrase field, and the previously
+  // focused control gets focus back on close.
+  useEffect(() => {
+    if (!isAuthModalOpen) return;
+    const dialog = dialogRef.current;
+    const previous = document.activeElement as HTMLElement | null;
+
+    const getFocusable = () =>
+      Array.from(
+        dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), [href], select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter(
+        (el) =>
+          el.offsetParent !== null &&
+          el.tabIndex >= 0 &&
+          !el.matches(":disabled, [aria-disabled='true']"),
+      );
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        handleClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (active === first || !dialog?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    const raf = window.requestAnimationFrame(() => inputRef.current?.focus());
+    return () => {
+      window.cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", onKeyDown);
+      previous?.focus?.();
+    };
+  }, [isAuthModalOpen, handleClose]);
 
   if (!isAuthModalOpen) return null;
 
@@ -36,12 +94,6 @@ export function AuthDialog() {
     }
   };
 
-  const handleClose = () => {
-    setIsAuthModalOpen(false);
-    setError(null);
-    setPassword("");
-  };
-
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -56,6 +108,11 @@ export function AuthDialog() {
 
         {/* Modal Card */}
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-dialog-title"
+          aria-describedby="auth-dialog-description"
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{
             opacity: 1,
@@ -83,10 +140,16 @@ export function AuthDialog() {
               <Lock className="size-5" />
             </div>
             <div>
-              <h2 className="text-lg font-medium tracking-tight text-foreground">
+              <h2
+                id="auth-dialog-title"
+                className="text-lg font-medium tracking-tight text-foreground"
+              >
                 Visual Editor Access
               </h2>
-              <p className="font-mono text-[11px] text-muted-foreground">
+              <p
+                id="auth-dialog-description"
+                className="font-mono text-[11px] text-muted-foreground"
+              >
                 Enter your admin passphrase to unlock in-place editing
               </p>
             </div>
@@ -103,11 +166,15 @@ export function AuthDialog() {
               </label>
               <div className="relative">
                 <input
+                  ref={inputRef}
                   id="admin-password"
                   type={showPassword ? "text" : "password"}
+                  aria-invalid={!!error}
+                  aria-describedby={error ? "auth-error" : undefined}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin password…"
+                  autoComplete="current-password"
                   autoFocus
                   required
                   className="w-full rounded-xl border border-border bg-neutral-900/90 px-3.5 py-2.5 pr-10 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal"
@@ -126,19 +193,24 @@ export function AuthDialog() {
                 </button>
               </div>
               {error && (
-                <p className="mt-2 font-mono text-[11px] text-destructive">
+                <p
+                  id="auth-error"
+                  role="alert"
+                  className="mt-2 font-mono text-[11px] text-destructive"
+                >
                   {error}
                 </p>
               )}
             </div>
 
             <div className="pt-2 flex items-center justify-between gap-3">
-              <span className="font-mono text-[10px] text-muted-foreground/70">
-                Default: <code className="text-signal/80">admin</code>
+              <span className="font-mono text-[11px] text-muted-foreground">
+                Local development only
               </span>
               <Button
                 type="submit"
                 disabled={isLoading || !password.trim()}
+                aria-busy={isLoading}
                 className="gap-2 bg-signal px-5 text-white hover:bg-signal/90"
               >
                 {isLoading ? (

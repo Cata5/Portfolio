@@ -113,7 +113,7 @@ export function OpsPanel() {
         title="Standby preset"
         description="Which offline interface is shown on the static deployment."
         actions={
-          <span className="rounded-full border border-signal/40 bg-signal/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-signal">
+          <span className="rounded-full border border-signal/40 bg-signal/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase text-signal">
             {offlineStyle}
           </span>
         }

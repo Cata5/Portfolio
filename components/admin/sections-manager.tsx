@@ -177,14 +177,14 @@ export function SectionsManager() {
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="rounded border border-signal/30 bg-signal/10 px-2 py-0.5 font-mono text-[10px] font-bold text-signal uppercase">
+                      <span className="rounded border border-signal/30 bg-signal/10 px-2 py-0.5 font-mono text-[11px] font-bold text-signal uppercase">
                         {meta.label}
                       </span>
                       <span className="font-semibold text-sm text-foreground truncate">
                         {section.title || meta.label}
                       </span>
                       {!section.enabled && (
-                        <span className="rounded border border-destructive/30 bg-destructive/10 px-2 py-0.5 font-mono text-[10px] font-bold text-destructive">
+                        <span className="rounded border border-destructive/30 bg-destructive/10 px-2 py-0.5 font-mono text-[11px] font-bold text-destructive">
                           HIDDEN
                         </span>
                       )}
@@ -275,7 +275,7 @@ export function SectionsManager() {
                           deleteSection(section.id);
                           setDeleteConfirmId(null);
                         }}
-                        className="px-2 py-1 font-mono text-[10px] font-bold bg-destructive text-destructive-foreground rounded hover:opacity-90 cursor-pointer"
+                        className="px-2 py-1 font-mono text-[11px] font-bold bg-destructive text-destructive-foreground rounded hover:opacity-90 cursor-pointer"
                       >
                         Confirm
                       </button>
@@ -316,7 +316,7 @@ export function SectionsManager() {
             <div className="flex items-center justify-between border-b border-border/40 pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded border border-signal/30 bg-signal/10 px-2 py-0.5 font-mono text-[10px] font-bold text-signal uppercase">
+                  <span className="rounded border border-signal/30 bg-signal/10 px-2 py-0.5 font-mono text-[11px] font-bold text-signal uppercase">
                     {editingSection.type}
                   </span>
                   <h3 className="text-base font-bold text-foreground">

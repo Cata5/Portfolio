@@ -52,6 +52,7 @@ interface RAGContextType {
   setActiveTab: (tab: "chat" | "pipeline" | "source" | "eval" | "kb" | "settings") => void;
   messages: ChatMessage[];
   sendMessage: (query: string) => Promise<void>;
+  stopStreaming: () => void;
   clearMessages: () => void;
   selectedEvidence: GroundedEvidence | null;
   setSelectedEvidence: (ev: GroundedEvidence | null) => void;
@@ -99,6 +100,17 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
   const [evalError, setEvalError] = useState<string | null>(null);
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
+  const streamAbortRef = useRef<AbortController | null>(null);
+
+  // Closing the panel must stop an in-flight SSE response, not leave it
+  // consuming the connection in the background.
+  useEffect(() => {
+    if (!isOpen) streamAbortRef.current?.abort();
+  }, [isOpen]);
+
+  const stopStreaming = useCallback(() => {
+    streamAbortRef.current?.abort();
+  }, []);
 
   // sendMessage is long-lived; a ref keeps it from reading a stale `messages` array.
   const messagesRef = useRef(messages);
@@ -296,6 +308,17 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
       setMessages((prev) => [...prev, userMsg, assistantMsg]);
       setIsStreaming(true);
 
+      // Leave the request unbounded and a slow model can hold the panel in
+      // "thinking" forever. 45s is long enough for a local model pass while
+      // still giving the visitor a recoverable state.
+      const controller = new AbortController();
+      streamAbortRef.current = controller;
+      let timedOut = false;
+      const timeout = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 45000);
+
       try {
         const res = await fetch(apiPath("/api/rag/query"), {
           method: "POST",
@@ -306,17 +329,13 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
             debug: true,
             history: currentHistory,
           }),
+          signal: controller.signal,
         });
 
         if (!res.ok || !res.body) {
-          let message = `The assistant is unavailable (HTTP ${res.status}).`;
-          try {
-            const errData = await res.json();
-            if (typeof errData?.error === "string") message = errData.error;
-          } catch {
-            // Keep the generic message
-          }
-          throw new Error(message);
+          // Never surface an arbitrary server/stack message in the UI.
+          console.error("RAG request failed", res.status);
+          throw new Error("unavailable");
         }
 
         const reader = res.body.getReader();
@@ -371,9 +390,12 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
                       diagnostics: event.diagnostics,
                     };
                   } else if (event.type === "error") {
+                    // Log the diagnostic, but keep the transcript copy generic.
+                    console.error("RAG stream error", event.message);
                     return {
                       ...msg,
-                      content: event.message || "An error occurred while generating the answer.",
+                      content:
+                        "The assistant could not finish that answer. Please try again, or open the offline archive.",
                       isStreaming: false,
                     };
                   } else if (event.type === "done") {
@@ -392,10 +414,14 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } catch (err) {
-        const message =
-          err instanceof Error
-            ? err.message
-            : "Sorry, an error occurred while generating the answer. Please try again.";
+        const message = timedOut
+          ? "The assistant took too long to answer. Try a shorter question, or open the offline archive."
+          : controller.signal.aborted
+            ? "Generation stopped."
+            : "The assistant is unavailable right now. Please try again, or open the offline archive.";
+        if (!timedOut && !controller.signal.aborted) {
+          console.error("RAG stream failed", err);
+        }
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === assistantMsgId
@@ -408,6 +434,8 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
           )
         );
       } finally {
+        window.clearTimeout(timeout);
+        if (streamAbortRef.current === controller) streamAbortRef.current = null;
         setIsStreaming(false);
       }
     },
@@ -415,6 +443,7 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
   );
 
   const clearMessages = useCallback(() => {
+    streamAbortRef.current?.abort();
     setMessages([
       {
         id: "welcome",
@@ -434,6 +463,7 @@ export function RAGProvider({ children }: { children: React.ReactNode }) {
         setActiveTab,
         messages,
         sendMessage,
+        stopStreaming,
         clearMessages,
         selectedEvidence,
         setSelectedEvidence,

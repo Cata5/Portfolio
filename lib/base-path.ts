@@ -42,5 +42,8 @@ export function withBasePath(href: string): string {
  * canonical path directly instead of paying for the extra hop.
  */
 export function apiPath(path: string): string {
-  return withBasePath(path.endsWith("/") ? path : `${path}/`);
+  // Static export routes are emitted as extensionless files (e.g.
+  // /api/rag/status), not directories — appending a slash there 404s.
+  const normalized = path.endsWith("/") ? path.slice(0, -1) : path;
+  return withBasePath(isGhPages ? normalized : `${normalized}/`);
 }

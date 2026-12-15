@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
-import { extractBearerToken, verifyAdminAuth } from "@/lib/auth-guard";
+import { extractBearerToken, verifyAdminSessionToken } from "@/lib/auth-guard";
 
 const ALLOWED_MIME_TYPES = new Set([
   "image/jpeg",
@@ -19,7 +19,7 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 export async function POST(request: Request) {
   try {
     const token = extractBearerToken(request);
-    if (!verifyAdminAuth(token)) {
+    if (!verifyAdminSessionToken(token)) {
       return NextResponse.json(
         { success: false, error: "Unauthorized: Valid admin credentials required" },
         { status: 401 },

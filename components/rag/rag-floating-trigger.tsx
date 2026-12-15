@@ -37,7 +37,7 @@ export function RAGFloatingTrigger() {
         <div className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-xl border border-border/50 bg-card/70 px-3 py-1.5 font-mono text-[11px] font-medium text-foreground shadow-2xl backdrop-blur-xl ring-1 ring-white/10 transition-all duration-150 group-hover:block">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-foreground">AI Guide</span>
-            <kbd className="rounded-md border border-border/40 bg-neutral-900/80 px-1.5 py-0.5 text-[9px] uppercase text-signal">
+            <kbd className="rounded-md border border-border/40 bg-neutral-900/80 px-1.5 py-0.5 text-[11px] uppercase text-signal">
               {shortcut}
             </kbd>
           </div>

@@ -118,7 +118,7 @@ function MetaItem({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+      <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
         {label}
       </dt>
       <dd className="mt-1.5 text-[13.5px] font-medium text-foreground/90">
@@ -278,7 +278,7 @@ export default async function ProjectPage({
                 </span>
               </MetaItem>
               <div className="min-w-0 basis-full sm:basis-auto">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                   Stack
                 </dt>
                 <dd className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5">
@@ -446,11 +446,16 @@ export default async function ProjectPage({
                       <span className="size-1.5 rounded-full bg-signal/60" />
                       <span className="size-1.5 rounded-full bg-saffron/50" />
                       <span className="size-1.5 rounded-full bg-border" />
-                      <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                      <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                         system map
                       </span>
                     </div>
-                    <pre className="overflow-x-auto p-5 font-mono text-[12px] leading-relaxed text-foreground/80 sm:p-6">
+                    <pre
+                      tabIndex={0}
+                      role="region"
+                      aria-label="System architecture diagram (scrollable)"
+                      className="overflow-x-auto p-5 font-mono text-[12px] leading-relaxed text-foreground/80 sm:p-6"
+                    >
                       {project.architectureDiagram}
                     </pre>
                   </div>
@@ -564,7 +569,7 @@ export default async function ProjectPage({
                         )}
                       </div>
                       <div className="flex flex-1 flex-col gap-2 p-4">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                           {p.category}
                           {p.year ? ` · ${p.year}` : ""}
                         </p>
@@ -594,7 +599,7 @@ export default async function ProjectPage({
               >
                 <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-1" />
                 <span>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                     previous
                   </span>
                   {prev.title}
@@ -616,7 +621,7 @@ export default async function ProjectPage({
                 className="group inline-flex items-center justify-end gap-2 text-right text-sm font-medium transition-colors hover:text-signal"
               >
                 <span>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                     next
                   </span>
                   {next.title}

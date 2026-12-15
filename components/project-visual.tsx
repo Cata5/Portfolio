@@ -68,12 +68,12 @@ export function ProjectVisual({
         aria-hidden="true"
       />
       <span
-        className="absolute bottom-3 right-3 font-mono text-[10px] text-muted-foreground"
+        className="absolute bottom-3 right-3 font-mono text-[11px] text-muted-foreground"
         aria-hidden="true"
       >
         public/projects/{project.id}.webp
       </span>
-      <p className="max-w-[16rem] px-6 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
+      <p className="max-w-[16rem] px-6 text-center font-mono text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
         {label}
       </p>
     </div>

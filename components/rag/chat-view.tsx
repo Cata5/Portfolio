@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
   ArrowDown,
   Compass,
+  Square,
   X,
 } from "lucide-react";
 import type { ValidatedCitation } from "@/lib/rag/citations/validator";
@@ -38,7 +39,7 @@ function noticeLabel(label: string): string {
 
 export function ChatView() {
   const router = useRouter();
-  const { messages, sendMessage, isStreaming } = useRAG();
+  const { messages, sendMessage, stopStreaming, isStreaming } = useRAG();
 
   const [input, setInput] = useState("");
   const [activeCitationPreview, setActiveCitationPreview] = useState<{
@@ -459,7 +460,7 @@ export function ChatView() {
               type="button"
               onClick={() => updateAutoNavigate(false)}
               title="Stop the page from following the assistant automatically"
-              className="ml-1 shrink-0 rounded border border-signal/40 bg-signal/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-signal transition-colors hover:bg-signal/25 cursor-pointer"
+              className="ml-1 shrink-0 rounded border border-signal/40 bg-signal/10 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-signal transition-colors hover:bg-signal/25 cursor-pointer"
             >
               Turn off
             </button>
@@ -563,7 +564,7 @@ export function ChatView() {
                     {detectedActions.length > 0 && (
                       <div className="mt-3.5 border-t border-border/40 pt-2.5 space-y-1.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-signal font-semibold">
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-signal font-semibold">
                             Jump to:
                           </span>
                         </div>
@@ -589,7 +590,7 @@ export function ChatView() {
                     {activeCitationPreview?.msgId === msg.id && (
                       <div className="mt-3 space-y-2 rounded-xl border border-signal/25 bg-neutral-950/50 p-3 animate-in fade-in slide-in-from-bottom-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-signal">
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-signal">
                             Evidence [{activeCitationPreview.citation.citationId}]
                           </span>
                           <button
@@ -604,7 +605,7 @@ export function ChatView() {
                         <div className="text-[12.5px] font-semibold text-foreground">
                           {activeCitationPreview.citation.title}
                         </div>
-                        <div className="truncate font-mono text-[10px] text-muted-foreground">
+                        <div className="truncate font-mono text-[11px] text-muted-foreground">
                           {activeCitationPreview.citation.filePath}
                         </div>
                         <p className="line-clamp-3 text-[11.5px] leading-relaxed text-muted-foreground">
@@ -646,7 +647,7 @@ export function ChatView() {
       >
         {/* Auto-navigate control: lets the page follow the assistant's jumps */}
         <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
-          <span className="truncate font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70">
+          <span className="truncate font-mono text-[11px] uppercase tracking-wider text-muted-foreground/70">
             Grounded answers with verified citations
           </span>
           <button
@@ -658,7 +659,7 @@ export function ChatView() {
                 ? "Auto-navigate is on — the page follows the assistant. Click to disable."
                 : "Auto-navigate is off — click to let the page follow the assistant."
             }
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer ${autoNavigate
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer ${autoNavigate
               ? "border-signal/40 bg-signal/10 text-signal"
               : "border-border/50 bg-card/20 text-muted-foreground hover:text-foreground"
               }`}
@@ -682,16 +683,31 @@ export function ChatView() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask anything about projects, stack, ML runs..."
+            aria-label="Ask the portfolio assistant"
+            data-rag-input
             disabled={isStreaming}
             className="w-full rounded-xl border border-border/60 bg-neutral-950/70 px-4 py-3 pr-12 font-mono text-xs 2xl:text-sm text-foreground placeholder:text-muted-foreground/60 transition-all focus:border-signal/80 focus:bg-neutral-950/90 focus:outline-none focus:ring-1 focus:ring-signal/30 disabled:opacity-50"
           />
-          <button
-            type="submit"
-            disabled={!input.trim() || isStreaming}
-            className="absolute right-2 flex size-8 items-center justify-center rounded-lg bg-signal text-signal-ink transition-all hover:opacity-90 disabled:opacity-30 cursor-pointer shadow-md shadow-signal/20"
-          >
-            <Send className="size-3.5" />
-          </button>
+          {isStreaming ? (
+            <button
+              type="button"
+              onClick={stopStreaming}
+              aria-label="Stop generating"
+              title="Stop generating"
+              className="absolute right-2 flex size-8 items-center justify-center rounded-lg border border-signal/40 bg-neutral-950/90 text-signal transition-all hover:bg-signal hover:text-signal-ink cursor-pointer"
+            >
+              <Square className="size-3 fill-current" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={!input.trim()}
+              aria-label="Send message"
+              className="absolute right-2 flex size-8 items-center justify-center rounded-lg bg-signal text-signal-ink transition-all hover:opacity-90 disabled:opacity-30 cursor-pointer shadow-md shadow-signal/20"
+            >
+              <Send className="size-3.5" />
+            </button>
+          )}
         </div>
       </form>
     </div>

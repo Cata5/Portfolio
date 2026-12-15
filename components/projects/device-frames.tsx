@@ -35,7 +35,7 @@ export function FrameScreen({
           "repeating-linear-gradient(45deg, transparent 0 14px, color-mix(in srgb, var(--border) 30%, transparent) 14px 15px)",
       }}
     >
-      <p className="px-8 text-center font-mono text-[9px] uppercase leading-relaxed tracking-[0.18em] text-muted-foreground">
+      <p className="px-8 text-center font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-muted-foreground">
         screenshot pending
       </p>
     </div>

@@ -29,12 +29,12 @@
     },
     {
       "category": "llm",
-      "model": "CataAI Ultra · Visual LLM Builder (Any Parameter LLM · 15M to 7B+ Scale)",
-      "dataset": "Custom pretraining & SFT corpora (FineWeb-Edu, FineMath, Stack-Edu, Wikipedia)",
-      "framework": "Next.js 16 Visual Studio · PyTorch 2.11 · @xyflow/react · Muon + AdamW · Canon Conv1d",
-      "hardware": "Adaptive: Consumer 6GB up to Datacenter Clusters (A100 / H100)",
-      "training": "Visual Architecture Builder & Zero-OOM VRAM Estimator, Multi-Phase (Pretrain → WSD Mid-train → SFT), Batched Newton-Schulz Muon, WDDM Zero-Paging",
-      "notes": "Full visual neural architecture studio: visually design, configure, and train any parameter LLM (from lightweight edge models on 6GB GPUs up to multi-billion parameter models on clusters) with modular attention, SwiGLU, RoPE, RMSNorm, and preflight memory solvers."
+      "model": "CataAI Ultra · LLM Maker (local training workstation)",
+      "dataset": "User-provided text/JSONL/CSV/Parquet/Arrow corpora; the checked workspace includes tech pretraining and ChatML instruction files",
+      "framework": "Rust/Tauri 2 · Next.js 16 · PyTorch 2.2+ · @xyflow/react · Muon + AdamW · Canon Conv1d",
+      "hardware": "Windows 10/11 x64 · NVIDIA GPU (verified on RTX 3060 Laptop, 6GB) · CPU fallback; multi-GPU/DDP paths not hardware-validated",
+      "training": "Visual architecture canvas, percentage-based WSD, Muon + AdamW, BF16/SDPA, preflight VRAM accounting and WDDM-aware guard",
+      "notes": "Local-first desktop and browser studio for composing, training, evaluating and exporting small language models. 427 Python tests and 14 Vitest component tests pass; Playwright flow specs are present but not in CI."
     },
     {
       "category": "llm",

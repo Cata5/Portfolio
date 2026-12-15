@@ -138,7 +138,7 @@ export function AdminConsole() {
               <CLogo className="size-4" />
             </span>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                 Portfolio
               </p>
               <p className="text-sm font-semibold text-foreground">Console</p>
@@ -157,7 +157,7 @@ export function AdminConsole() {
 
               <div className="mt-5 space-y-3">
                 <label className="block space-y-1.5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                     Passphrase
                   </span>
                   <input
@@ -223,7 +223,7 @@ export function AdminConsole() {
               <CLogo className="size-3.5" />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                 Portfolio
               </p>
               <p className="truncate text-[13px] font-semibold text-foreground">
@@ -469,7 +469,7 @@ export function AdminConsole() {
 function RailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
+      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground/80">
         {label}
       </span>
       <span className="truncate font-mono text-[11px] tabular-nums text-foreground">

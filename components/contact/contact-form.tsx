@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -29,6 +29,12 @@ export function ContactForm({
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const formWrapperRef = useRef<HTMLDivElement>(null);
+
+  // Focus the confirmation at the moment it mounts. A status effect runs
+  // before <AnimatePresence> swaps the form out, so its ref would still be null.
+  const focusSuccess = useCallback((node: HTMLHeadingElement | null) => {
+    node?.focus();
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -67,15 +73,22 @@ export function ContactForm({
     // which made the response opaque — and success was shown unconditionally,
     // so visitors could see "Message Sent" after a failed delivery.
     let delivered = false;
+    // A request that never settles used to leave the button on "Sending..."
+    // indefinitely. Abort after 15s and show the recoverable error state.
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
       const res = await fetch(scriptUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: payload,
+        signal: controller.signal,
       });
       delivered = res.ok;
     } catch {
       delivered = false;
+    } finally {
+      window.clearTimeout(timeout);
     }
 
     if (!delivered) {
@@ -206,7 +219,13 @@ export function ContactForm({
             <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/40 shadow-[0_0_20px_rgba(52,211,153,0.3)]">
               <CheckCircle2 className="size-7" />
             </div>
-            <h3 className="font-mono text-lg font-medium text-foreground">
+            <h3
+              ref={focusSuccess}
+              tabIndex={-1}
+              role="status"
+              aria-live="polite"
+              className="font-mono text-lg font-medium text-foreground outline-none"
+            >
               Message Sent
             </h3>
             <p className="mt-2 max-w-sm text-sm text-muted-foreground leading-relaxed">
@@ -224,7 +243,14 @@ export function ContactForm({
           </motion.div>
         ) : (
           <div ref={formWrapperRef}>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-4"
+              aria-busy={status === "submitting"}
+            >
+              <span className="sr-only" role="status" aria-live="polite">
+                {status === "submitting" ? "Sending your message…" : ""}
+              </span>
               {/* Honeypot field (hidden from real users) */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="_botField">Do not fill this field</label>
@@ -319,7 +345,10 @@ export function ContactForm({
               </div>
 
               {status === "error" && (
-                <div className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive-foreground">
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive-foreground"
+                >
                   <AlertCircle className="size-4 shrink-0 text-destructive mt-0.5" />
                   <div className="space-y-1">
                     <p className="font-medium">{errorMessage}</p>
@@ -340,7 +369,7 @@ export function ContactForm({
                 <Button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full sm:w-auto h-11 px-8 rounded-lg bg-saffron text-black hover:bg-saffron/90 font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-200 shadow-md hover:shadow-saffron/20 cursor-pointer"
+                  className="w-full sm:w-auto h-11 px-8 rounded-lg bg-saffron text-background hover:bg-saffron/90 font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-200 shadow-md hover:shadow-saffron/20 cursor-pointer"
                 >
                   {status === "submitting" ? (
                     <>

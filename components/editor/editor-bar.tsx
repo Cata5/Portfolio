@@ -184,7 +184,7 @@ export function EditorBar() {
           className={cn(
             "flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-all",
             isDirty
-              ? "bg-saffron text-black shadow-md shadow-saffron/20 hover:brightness-110"
+              ? "bg-saffron text-background shadow-md shadow-saffron/20 hover:brightness-110"
               : "bg-neutral-900 text-muted-foreground opacity-60",
           )}
         >

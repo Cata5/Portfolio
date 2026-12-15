@@ -4,98 +4,159 @@
     "title": "CataAI Ultra",
     "tabLabel": "CataAI Ultra",
     "category": "AI / ML",
-    "platform": "Python · Next.js 16 · PyTorch",
+    "platform": "Windows 10/11 · Rust/Tauri 2 · Python/PyTorch · Next.js 16",
     "year": 2026,
-    "status": "Active",
-    "summary": "An end-to-end Visual LLM Builder & Neural Architecture Studio capable of designing and training any parameter Large Language Model with the proper hardware (from lightweight edge SLMs up to multi-billion parameter models) - drag-and-drop React Flow canvas, analytical VRAM estimator, WDDM zero-paging engine, hybrid Muon + AdamW optimizer, and multi-phase pretraining/SFT pipeline.",
-    "description": "CataAI Ultra (LLM Maker) is a full-stack, local-first Visual Neural Architecture Studio and LLM Training Platform designed to democratize pretraining, fine-tuning, and architectural experimentation for Large Language Models of any parameter size. Powered by a Next.js 16 (React 19, TypeScript, Tailwind CSS, @xyflow/react) visual canvas, developers and researchers can visually compose custom transformer architectures with strict tensor dimension contracts — plugging in MHA, GQA, MQA, RoPE, RMSNorm, LayerNorm, SwiGLU, GeLU, and residual causal Canon convolutions. The platform features an instant analytical VRAM & parameter estimator that calculates weights, optimizer states, activations, and KV-cache footprint before allocating a single GPU second. Supported by hardware-tier scaling profiles, it trains models from lightweight prototype models on consumer GPUs up to multi-billion parameter architectures on enterprise clusters. Its algorithmic engine combines hybrid batched Muon (Quintic Newton-Schulz orthogonalization on 2D matrices) with Fused AdamW, automated micro-batching solvers, NVML telemetry, decoupled multiprocessing workers, and a complete multi-phase training pipeline (Pretrain → WSD Mid-train → SFT → ChatML).",
+    "status": "Working",
+    "summary": "CataAI Ultra, shipped as LLM Maker, is a local-first Windows workstation for designing, training, evaluating and exporting small language models. It combines a Rust/Tauri 2 desktop shell, a Next.js 16 studio and a decoupled PyTorch worker: visual architecture canvas, percentage-based WSD schedules with Muon + AdamW, binary-memmap datasets, NVML telemetry and WDDM-aware VRAM protection. The checked build runs on an RTX 3060 Laptop with 6 GB of VRAM.",
+    "description": "LLM Maker is a local-first LLM training workstation rather than a hosted wrapper. The Windows desktop shell is Rust + Tauri 2, the studio is Next.js 16 / React 19, and the training engine is Python/PyTorch behind an aiohttp control plane with 96 HTTP routes and 70 Tauri commands. The Network Studio composes architectures from MHA/GQA/MQA, RoPE, RMSNorm/LayerNorm, SwiGLU/GeLU and Canon Conv1d blocks, validates tensor contracts, and estimates parameters and VRAM before a run. The Training Controller uses percentage-based Warmup-Stable-Decay schedules, task presets, Muon + AdamW, gradient accumulation, BF16 and FlashAttention SDPA, with resume continuity and a WDDM-aware memory guard. The Dataset Manager cleans TXT/JSONL/CSV/Parquet/Arrow imports, removes duplicates with MinHash, and tokenizes into zero-copy uint16 memmaps with live progress. The Evaluation Lab provides single inference, checkpoint comparison, benchmark suites, and safetensors/GGUF export. The current suite has 427 passing Python tests and 14 passing Vitest component tests; Playwright flow specs exist but are not yet in CI.",
     "technologies": [
-      "Python 3.14",
-      "PyTorch 2.11",
-      "CUDA 12.8",
-      "Next.js 16 (App Router)",
+      "Rust / Tauri 2",
+      "Next.js 16",
       "React 19",
       "TypeScript",
       "Tailwind CSS",
-      "@xyflow/react (React Flow)",
-      "Muon Optimizer (Newton-Schulz)",
-      "AdamW (Fused)",
-      "Canon Conv1d Layers",
-      "GQA (Grouped-Query Attention)",
-      "RoPE & QK-Norm",
-      "SwiGLU",
-      "FlashAttention-2 (SDPA)",
-      "NVIDIA NVML Telemetry",
-      "WDDM Zero-Paging Engine",
+      "@xyflow/react",
+      "Python 3.10+",
+      "PyTorch 2.2+",
+      "CUDA 11.8-12.8",
+      "Muon + AdamW",
+      "Canon Conv1d",
+      "GQA / MQA",
+      "RoPE & RMSNorm",
+      "FlashAttention SDPA",
+      "PyTorch DDP",
+      "Hugging Face Hub import",
+      "NVIDIA NVML",
+      "WDDM VRAM guard",
       "SQLite WAL",
-      "aiohttp & WebSockets",
-      "pytest (272 tests)"
+      "aiohttp",
+      "GGUF / safetensors",
+      "pytest · Vitest · Playwright"
     ],
-    "image": "/projects/cataai-ultra/visual-studio.png",
+    "image": "/projects/cataai-ultra/network-studio.png",
     "github": "https://github.com/Cata5/CataAI-Ultra",
     "featured": true,
     "screenshots": [
-      "/projects/cataai-ultra/visual-studio.png",
-      "/projects/cataai-ultra/training-console.png",
-      "/projects/cataai-ultra/overview.png"
+      "/projects/cataai-ultra/network-studio.png",
+      "/projects/cataai-ultra/training-controller.png",
+      "/projects/cataai-ultra/dataset-manager.png",
+      "/projects/cataai-ultra/evaluation-lab.png"
     ],
     "runtimes": [
       {
         "id": "studio",
-        "label": "Visual Network Studio",
+        "label": "Network Studio",
         "device": "desktop",
-        "shot": "/projects/cataai-ultra/visual-studio.png",
-        "description": "Drag-and-drop React Flow canvas for visually wiring transformer layers (MHA, GQA, MQA, RoPE, RMSNorm, SwiGLU) with real-time tensor validation and instant parameter calculation."
+        "shot": "/projects/cataai-ultra/network-studio.png",
+        "badge": "Visual architecture canvas",
+        "description": "Node-based canvas with MHA/GQA/MQA, RoPE, RMSNorm, SwiGLU and Canon Conv1d blocks; tensor-shape validation, parameter accounting and preflight VRAM estimation before a run.",
+        "highlights": [
+          "Interactive graph with strict tensor contracts",
+          "Live parameter and training-VRAM accounting",
+          "Save, clone, import and deploy architectures"
+        ]
       },
       {
         "id": "training",
-        "label": "Training Console",
+        "label": "Training Controller",
         "device": "desktop",
-        "shot": "/projects/cataai-ultra/training-console.png",
-        "description": "Multi-phase experiment controller with Warmup-Stable-Decay (WSD) schedule visualization, precision configuration (BF16), and automated batch geometry solver."
+        "shot": "/projects/cataai-ultra/training-controller.png",
+        "badge": "WSD training cockpit",
+        "description": "Percentage-based Warmup-Stable-Decay schedule preview, task presets, micro-batch and gradient-accumulation geometry, BF16 precision, and live loss/LR telemetry.",
+        "highlights": [
+          "Warmup, stable and decay percentages scale with the run",
+          "Muon + AdamW task presets",
+          "WDDM-aware batch geometry and VRAM guard"
+        ]
       },
       {
-        "id": "overview",
-        "label": "Command Center",
+        "id": "datasets",
+        "label": "Dataset Manager",
         "device": "desktop",
-        "shot": "/projects/cataai-ultra/overview.png",
-        "description": "Real-time mission control with 8 KPI cards, live loss and learning rate trajectory plots, active NVIDIA NVML hardware stats, and dynamic on-the-fly LR scaling slider."
+        "shot": "/projects/cataai-ultra/dataset-manager.png",
+        "badge": "Clean, tokenize, inspect",
+        "description": "Format-aware TXT, JSONL, CSV, Parquet and Arrow imports with live cleaning, MinHash deduplication, quality audits, binary-memmap tokenization and a token/vocabulary inspector.",
+        "highlights": [
+          "Upload, cleaning and tokenization progress survives tab changes",
+          "MinHash near-duplicate removal",
+          "Zero-copy uint16 memmaps for training"
+        ]
+      },
+      {
+        "id": "evaluation",
+        "label": "Evaluation Lab",
+        "device": "desktop",
+        "shot": "/projects/cataai-ultra/evaluation-lab.png",
+        "badge": "Inference and benchmarks",
+        "description": "Single-checkpoint generation with sampling controls, multi-model comparison, automated benchmark suites, and export paths for safetensors and GGUF.",
+        "highlights": [
+          "Temperature, top-p, top-k, min-p and repetition controls",
+          "Checkpoint comparison and benchmark history",
+          "GGUF Q8_0 / F16 / F32 export verified in llama.cpp"
+        ]
       }
     ],
     "features": [
-      "Visual Node-Based LLM Builder: Drag-and-drop React Flow canvas to visually construct, customize, and validate custom transformer architectures with real-time tensor dimension checking",
-      "Scales to Any Parameter Size: Hardware-adaptive engine engineered to train models of any scale with proper hardware (lightweight edge SLMs up to 7B+ on enterprise clusters)",
-      "Modular Neural Block Library: Visually plug and configure Attention (MHA, GQA, MQA), Normalization (RMSNorm, LayerNorm), Activations (SwiGLU, GeLU, SiLU), Positional Embeddings (RoPE, ALiBi), and Causal Convolutions (Canon Conv1d)",
-      "Analytical Preflight VRAM Estimator: Computes exact memory breakdowns (weights, optimizer states, activations, KV-cache) before allocating GPU resources, eliminating out-of-memory crashes",
-      "WDDM Zero-Paging Protection Engine: Active memory ceiling guard solving micro-batch and gradient accumulation steps to prevent Windows paging cliffs into system RAM",
-      "Hybrid Muon + AdamW Optimization: Batched Quintic Newton-Schulz orthogonalization on 2D hidden layer matrices delivering faster token convergence than standard AdamW",
-      "Dual-Interface Web Platform: Complete Next.js 16 Sci-Fi Workstation on Port 8080 + standalone zero-dependency aiohttp embedded dark UI on Port 8081 for headless/SSH environments",
-      "Decoupled Training Process: Training loop runs in an isolated Python process (multiprocessing spawn) over typed queues and SQLite WAL persistence; server reloads never interrupt the worker",
-      "Real-Time NVIDIA NVML Telemetry: Live hardware monitor tracking GPU core/memory clocks, wattage, temperatures, fan speeds, and PCIe throughput",
-      "Multi-Phase Training Pipeline: Sequence-packed causal pre-training (varlen_attn), Warmup-Stable-Decay mid-training, SFT with prompt loss masking (label: -100), and ChatML dialog alignment",
-      "Hot-Swappable JSON Model Registry: Export, import, clone, and validate custom network architectures dynamically without touching Python source code",
-      "Sequential GPU Inference & Benchmark Lab: Side-by-side checkpoint comparison and benchmark evaluation enforcing single-model GPU residency to prevent memory collisions",
-      "272 Automated Tests: Full test suite covering neural layer arithmetic, tokenizer parity, dataset pipelines, VRAM estimators, checkpoint resumption, and REST/WebSocket APIs"
+      "Native desktop workstation: a Rust + Tauri 2 shell supervises the decoupled Python worker over JSON-lines IPC, and PyTorch CUDA memory is released when the workstation is idle.",
+      "Visual Network Studio: build MHA, GQA, MQA, RoPE, RMSNorm, LayerNorm, SwiGLU, GeLU and Canon Conv1d blocks on an interactive canvas with strict tensor-shape validation.",
+      "Preflight parameter and VRAM accounting: estimates weights, optimizer states, activations and KV-cache before a run, then solves micro-batch and gradient-accumulation geometry for the detected GPU.",
+      "Percentage-based Warmup-Stable-Decay scheduling with task presets for causal pretraining, instruction SFT, DPO, GRPO, SimPO/ORPO, masked LM and classification.",
+      "Hybrid Muon + AdamW optimization, BF16 mixed precision, FlashAttention SDPA and checkpoint resume that keeps the original run, phase-relative schedule and metric history.",
+      "Compute targets: single GPU, CPU fallback, local DataParallel, and real PyTorch DDP through torchrun with NCCL or Gloo backends.",
+      "Dataset Manager: format-aware TXT/JSONL/CSV/Parquet/Arrow imports, mojibake and NaN repair, MinHash deduplication, quality audits and binary uint16 memmap tokenization.",
+      "Evaluation Lab: single inference with sampling controls, checkpoint comparison, automated benchmark suites, and safetensors or GGUF export.",
+      "Hugging Face Hub import: pull a foundation model's config, tokenizer and safetensors weights into a native architecture config for SFT, PEFT/LoRA or architecture surgery.",
+      "Resilience and state: SQLite WAL persistence, pre-migration backups, safe mode, validated checkpoints, encrypted notification secrets and resumable optimizer state.",
+      "Hardware telemetry: NVML clocks, temperature, power, fan speed and VRAM, plus a WDDM-aware memory guard and a per-user unsigned NSIS installer with bundled CPython.",
+      "Tested implementation: 427 Python tests and 14 Vitest component tests pass; Playwright specs cover the three core UI flows but are not yet wired into CI."
     ],
     "partialFeatures": [
-      "Network Studio supports saving, loading, cloning, and estimating custom architectures from JSON; visual node graph rendering is fully interactive with drag-and-drop node placement"
+      "GGUF export is runtime-verified in llama.cpp b12723 for Q8_0, F16 and F32. Tokenizer metadata is approximate when the custom normalizer cannot be represented, and Ollama remains unverified.",
+      "DDP and multi-GPU paths are implemented and the CPU/Gloo gradient path is tested, but cluster and multi-GPU runs have not been hardware-validated.",
+      "The unsigned NSIS installer builds and installs locally; clean-machine, upgrade and no-system-Python paths are still unverified."
     ],
     "plannedFeatures": [
-      "Extend WSD mid-training schedule to 7B+ tokens on dedicated multi-GPU cluster",
-      "Add automated RLVR (Reinforcement Learning with Verifiable Rewards) stage using sympy sandbox",
-      "Native ONNX and GGUF quantization export pipeline for mobile and edge deployment"
+      "Wire the three core Playwright flows (start to stop, upload to tokenize, save model to start) into CI.",
+      "Verify the unsigned installer on a clean Windows machine, then add signing and auto-update with rollback.",
+      "Run the 48.5M-parameter benchmark and hardware-validated multi-GPU and multi-node cluster runs.",
+      "Verify Ollama import and improve GGUF tokenizer parity for custom normalizers.",
+      "Publish a reproducible evaluation harness and expand the dataset-cleaning pipelines."
     ],
-    "architecture": "A decoupled dual-tier neural research workstation. The frontend is a Next.js 16 App Router application (Port 8080) written in React 19, TypeScript, Tailwind CSS, and @xyflow/react, connecting via HTTP reverse proxy and WebSockets to the Python backend (Port 8081). The backend runs an aiohttp async control plane that dispatches training jobs to an isolated multiprocessing worker process (spawn context). The worker executes custom user-configured transformer architectures in PyTorch with FlashAttention-2 SDPA, modular attention/MLP layers, and a hybrid Muon + AdamW optimizer with Warmup-Stable-Decay scheduling. Memory protection logic monitors NVIDIA NVML telemetry in real time, capping VRAM to avoid Windows WDDM paging cliffs, and persists metrics and checkpoints atomically into SQLite WAL and .pt snapshots.",
-    "architectureDiagram": "Next.js 16 Visual Workstation (Port 8080)      Zero-Dependency Fallback UI (Port 8081)\n  React 19 · @xyflow/react · Chart.js · Lucide   ←→  Embedded aiohttp Single-Page Dark Console\n        ↓ [HTTP Proxy /api/* & WebSocket /ws]\n  aiohttp Control Plane (server.py)\n        ↓ [mp.Queue typed commands & events]\n  WorkerManager (Multiprocessing Spawn Context)\n        ↓\n  [ Training Worker Loop ]  Zero-Paging VRAM Protection (Preflight Analytical Memory Solver)\n        ↓\n  [ Custom Visual Architecture ] User-Composed: MHA/GQA/MQA · SwiGLU · RoPE · RMSNorm · Canon Conv1d\n        ↓\n  [ Hybrid Optimizer ]     Muon (2D weight matrices, Newton-Schulz) + Fused AdamW (1D / Embeddings)\n        ↓\n  [ Hardware & Storage ]    NVIDIA NVML Telemetry · SQLite WAL (rocanon_studio.db) · Atomic Checkpoints",
+    "architecture": "The desktop shell is Rust + Tauri 2, with the Next.js 16 studio running in the webview and a Rust process supervisor owning the Python worker over JSON-lines IPC. The Python side is an aiohttp control plane (96 routes) that dispatches training to an isolated multiprocessing worker; the worker runs custom PyTorch architectures with BF16/SDPA, Muon + AdamW and percentage-based WSD, and persists runs, metrics and checkpoints to SQLite WAL and .pt files. NVML feeds live hardware telemetry while a WDDM-aware preflight estimate and runtime guard cap peak VRAM. Datasets are cleaned and written as binary uint16 memmaps; exports use safetensors or GGUF. Browser mode serves the same studio against the control plane, and Hugging Face imports convert Hub configs, tokenizers and weights into native architecture JSON.",
+    "architectureDiagram": "Rust + Tauri 2 desktop shell\n  │ JSON-lines IPC\n  ▼\nPython control plane (aiohttp · 96 HTTP routes)\n  │ typed multiprocessing queue (spawn)\n  ▼\nPyTorch training worker\n  │ BF16 · SDPA · Muon + AdamW · percentage WSD\n  ▼\nSQLite WAL · .pt checkpoints · uint16 memmap datasets\n  ▲\nNVIDIA NVML telemetry + WDDM-aware VRAM guard\n  │\n  └── safetensors / GGUF export",
     "limitations": [
-      "Maximum trainable parameter size is bounded by physical hardware VRAM and distributed cluster resources",
-      "Windows WDDM driver reserves 450-800 MB of VRAM, making strict zero-paging guards essential on consumer single-GPU setups",
-      "Non-causal encoder architectures (e.g., pure BERT) currently require custom task adapters for MLM training"
+      "The packaged desktop app is Windows 10/11 x64 only. The Python backend and browser studio are cross-platform, but Linux and macOS desktop bundles are untested and unreleased.",
+      "The NSIS installer is unsigned and has no auto-updater, so Windows SmartScreen warns; clean-machine, upgrade and no-system-Python installs are not verified.",
+      "Throughput figures come from a 1.9M-parameter smoke run; the 48.5M benchmark has not been run, and multi-GPU/cluster paths are code-reviewed rather than hardware-validated.",
+      "GGUF tokenizer metadata is approximate when the custom normalizer cannot be represented, Ollama import is unverified, and a RoCanon GGUF is a lossless custom layout rather than a llama.cpp-executable model.",
+      "Playwright flow specs are not wired into CI and no interactive GUI automation runs in the audit pass; Vitest covers 14 component/view tests."
     ],
     "futureWork": [
-      "Scale pretraining to 7B tokens using cluster distributed data parallel (DDP) with FSDP",
-      "Integrate on-policy distillation (MobileLLM-R1 style) for short-chain reasoning and mathematics",
-      "Release quantized INT4 / GGUF model checkpoints for edge inference on phones and Raspberry Pi"
+      "Wire start-to-stop, upload-to-tokenize and save-model-to-start Playwright flows into CI.",
+      "Publish a clean-machine-verified signed installer with auto-update and rollback.",
+      "Validate the 48.5M benchmark and multi-GPU/cluster DDP runs on real hardware.",
+      "Verify Ollama import and improve GGUF tokenizer parity for custom normalizers.",
+      "Add a reproducible evaluation harness and larger dataset pipelines."
+    ],
+    "demo": "https://cata5.github.io/CataAI-Ultra/",
+    "challenges": [
+      {
+        "problem": "Windows WDDM can page model memory into system RAM under pressure, collapsing throughput or aborting a run.",
+        "solution": "A preflight memory estimate, automatic micro-batch/gradient-accumulation solver and runtime VRAM guard keep peak allocations below the detected ceiling."
+      },
+      {
+        "problem": "A training run must survive UI reloads, shell restarts and schedule changes without losing optimizer state.",
+        "solution": "Training runs in a decoupled worker with typed events, SQLite WAL persistence, validated checkpoints and phase-relative WSD state so resume continues the original run."
+      },
+      {
+        "problem": "Custom visual architectures, Hugging Face configs and llama.cpp exports all describe tensors differently.",
+        "solution": "A JSON architecture registry with explicit tensor contracts, preflight validation and export-time layout checks; unsupported layouts are refused instead of silently producing a broken file."
+      }
+    ],
+    "learned": [
+      "Separating process ownership from the renderer makes a desktop ML tool feel stable: the UI can reload while the worker keeps training.",
+      "A visual architecture builder is only useful when every block has a hard tensor contract and the memory cost is visible before the run starts.",
+      "Export claims need runtime proof: the GGUF path is tested against llama.cpp, and its tokenizer limits are documented rather than hidden."
     ]
   },
   {
@@ -232,7 +293,7 @@
     "category": "AI / ML",
     "platform": "Python",
     "year": 2026,
-    "status": "Active",
+    "status": "Finished",
     "summary": "A 38.1M-parameter Romanian Transformer LLM written and trained from scratch in PyTorch - custom 4,096-token BPE tokenizer with ChatML, RoPE, RMSNorm, SwiGLU, FlashAttention SDPA, KV-cache, and two-phase pretraining + SFT on a 6GB RTX 3060 Laptop GPU.",
     "description": "CataAI is a Romanian conversational language model built from first principles in PyTorch without leaning on any external model library. It started as a six-stage ablation lab on Shakespeare (Bigram baseline, single-head attention, multi-head attention, feed-forward net, stacked blocks, and an initial 384-token BPE tokenizer) and scaled into CataAI v3: a 38.1M-parameter (38,064,640) decoder-only Transformer with 8 layers, 8 attention heads, d_model=512, and a 512-token context window. Every modern component is implemented by hand: a 4,096-token UTF-8 BPE tokenizer with native Romanian diacritics and ChatML special tokens, Rotary Positional Embeddings (RoPE), Pre-RMSNorm, SwiGLU feed-forward layers, FlashAttention via scaled_dot_product_attention, and an inference KV-cache. Training runs in two phases on a personal NVIDIA RTX 3060 Laptop GPU (6GB VRAM) with bfloat16 and Fused AdamW: Phase 1 pretraining on ~135 MB of clean Romanian tech and history text (val loss 2.16 at 10,300 steps), followed by Phase 2 ChatML supervised fine-tuning with assistant-only loss masking (val loss 1.23 at 3,000 steps).",
     "technologies": [

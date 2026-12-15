@@ -185,7 +185,7 @@ export function Cursor() {
       />
       <div
         ref={viewRef}
-        className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-signal px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white opacity-0"
+        className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-signal px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white opacity-0"
       >
         view
       </div>

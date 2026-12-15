@@ -63,7 +63,7 @@ export function MobileNav({ activeSection }: MobileNavProps) {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="md:hidden size-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-accent/60 cursor-pointer"
+            className="lg:hidden size-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-accent/60 cursor-pointer"
             aria-label="Open menu"
           />
         }
@@ -75,6 +75,7 @@ export function MobileNav({ activeSection }: MobileNavProps) {
       </SheetTrigger>
       <SheetContent
         side="right"
+        aria-modal="true"
         className="w-[300px] border-l border-border/50 bg-background/90 backdrop-blur-2xl dark:border-white/10 dark:bg-black/90 p-0 flex flex-col justify-between"
       >
         <div className="flex flex-col">

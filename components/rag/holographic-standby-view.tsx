@@ -255,7 +255,7 @@ export function HolographicStandbyView() {
               <div className="max-w-[94%] sm:max-w-[92%] rounded-2xl border border-border/40 bg-card/40 p-4 text-[13.5px] text-foreground/90 rounded-tl-none backdrop-blur-md ring-1 ring-white/5 space-y-3">
                 {/* Header Badge */}
                 <div className="flex items-center justify-between border-b border-border/40 pb-2 text-xs font-mono">
-                  <span className="rounded bg-amber-500/20 px-2 py-0.5 font-bold text-amber-300 tracking-wide text-[10px]">
+                  <span className="rounded bg-amber-500/20 px-2 py-0.5 font-bold text-amber-300 tracking-wide text-[11px]">
                     {msg.badge || "ARCHIVE RECORD"}
                   </span>
                   <span className="text-muted-foreground text-[10.5px]">{msg.timestamp}</span>
@@ -340,6 +340,7 @@ export function HolographicStandbyView() {
             onChange={(e) => setInput(e.target.value)}
             placeholder={themes?.common?.inputPlaceholder || "Ask about a project, the stack, ML runs, contact..."}
             aria-label="Ask the portfolio archive"
+            data-rag-input
             className="w-full rounded-xl border border-border/60 bg-neutral-950/60 px-4 py-2.5 pr-11 font-mono text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/50"
           />
           <button
@@ -351,7 +352,7 @@ export function HolographicStandbyView() {
             <Send className="size-3.5" />
           </button>
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-[10px] text-muted-foreground/80 px-1 font-mono">
+        <div className="mt-1.5 flex items-center justify-between text-[11px] text-muted-foreground/80 px-1 font-mono">
           <span>{themes?.common?.footerHost || "HOST: STATIC GITHUB PAGES"}</span>
           <span>{themes?.common?.footerAction || "ENTER TO QUERY ARCHIVE"}</span>
         </div>

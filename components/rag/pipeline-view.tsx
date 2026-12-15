@@ -50,19 +50,19 @@ export function PipelineView() {
         </h3>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-lg bg-background/80 p-2.5">
-            <span className="text-[10px] uppercase font-mono text-muted-foreground">Dense Search</span>
+            <span className="text-[11px] uppercase font-mono text-muted-foreground">Dense Search</span>
             <p className="mt-1 font-mono text-sm font-semibold text-foreground">{timings.denseRetrievalMs || 0} ms</p>
           </div>
           <div className="rounded-lg bg-background/80 p-2.5">
-            <span className="text-[10px] uppercase font-mono text-muted-foreground">BM25 Search</span>
+            <span className="text-[11px] uppercase font-mono text-muted-foreground">BM25 Search</span>
             <p className="mt-1 font-mono text-sm font-semibold text-foreground">{timings.bm25RetrievalMs || 0} ms</p>
           </div>
           <div className="rounded-lg bg-background/80 p-2.5">
-            <span className="text-[10px] uppercase font-mono text-muted-foreground">RRF Fusion</span>
+            <span className="text-[11px] uppercase font-mono text-muted-foreground">RRF Fusion</span>
             <p className="mt-1 font-mono text-sm font-semibold text-foreground">{timings.fusionMs || 0} ms</p>
           </div>
           <div className="rounded-lg bg-background/80 p-2.5">
-            <span className="text-[10px] uppercase font-mono text-muted-foreground">Cross-Encoder</span>
+            <span className="text-[11px] uppercase font-mono text-muted-foreground">Cross-Encoder</span>
             <p className="mt-1 font-mono text-sm font-semibold text-foreground">{timings.rerankingMs || 0} ms</p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export function PipelineView() {
           <div className="rounded-xl border border-border/50 bg-card/60 p-4">
             <div className="flex items-center justify-between mb-3 border-b border-border/40 pb-2">
               <span className="font-mono text-[12px] font-semibold text-signal">Dense Vector Matches</span>
-              <span className="font-mono text-[10px] text-muted-foreground">{latestDiag.denseResults.length} candidates</span>
+              <span className="font-mono text-[11px] text-muted-foreground">{latestDiag.denseResults.length} candidates</span>
             </div>
             <div className="space-y-2 max-h-48 overflow-y-auto font-mono text-[11px]">
               {latestDiag.denseResults.slice(0, 5).map((d) => (
@@ -121,7 +121,7 @@ export function PipelineView() {
           <div className="rounded-xl border border-border/50 bg-card/60 p-4">
             <div className="flex items-center justify-between mb-3 border-b border-border/40 pb-2">
               <span className="font-mono text-[12px] font-semibold text-saffron">BM25 Lexical Matches</span>
-              <span className="font-mono text-[10px] text-muted-foreground">{latestDiag.bm25Results.length} candidates</span>
+              <span className="font-mono text-[11px] text-muted-foreground">{latestDiag.bm25Results.length} candidates</span>
             </div>
             <div className="space-y-2 max-h-48 overflow-y-auto font-mono text-[11px]">
               {latestDiag.bm25Results.slice(0, 5).map((b) => (

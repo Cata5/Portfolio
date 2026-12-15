@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
-import { extractBearerToken, verifyAdminAuth } from "@/lib/auth-guard";
+import { extractBearerToken, verifyAdminSessionToken } from "@/lib/auth-guard";
 import { queryCache } from "@/lib/rag/caching/query-cache";
 
 const VALID_STORES: Record<string, string> = {
@@ -22,7 +22,7 @@ const VALID_STORES: Record<string, string> = {
 export async function POST(request: Request) {
   try {
     const token = extractBearerToken(request);
-    if (!verifyAdminAuth(token)) {
+    if (!verifyAdminSessionToken(token)) {
       return NextResponse.json(
         { success: false, error: "Unauthorized: Valid admin credentials required" },
         { status: 401 },

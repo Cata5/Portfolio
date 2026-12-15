@@ -20,6 +20,7 @@ import { useRAG } from "@/components/rag/rag-context";
 import { scrollToId } from "@/components/motion/lenis";
 import { site } from "@/data/site";
 import { projects as staticProjects } from "@/data/projects";
+import { isGhPages } from "@/lib/base-path";
 
 const sections = [
   { label: "About", target: "about", hint: "background" },
@@ -105,7 +106,7 @@ export function CommandMenu() {
         type="button"
         onClick={() => setOpen(true)}
         className="hidden items-center gap-1.5 px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground sm:inline-flex cursor-pointer"
-        aria-label={`Open command palette (${shortcut})`}
+        aria-label={`${shortcut} — open command palette`}
       >
         <kbd>{shortcut}</kbd>
       </button>
@@ -119,13 +120,64 @@ export function CommandMenu() {
               {sections.map((s) => (
                 <CommandItem
                   key={s.target}
-                  value={`go-to-${s.target}`}
+                  value={`go-to-${s.target} ${s.label} ${s.hint}`}
                   onSelect={() => goTo(s.target)}
                 >
                   <span>{s.label}</span>
                   <CommandShortcut>{s.hint}</CommandShortcut>
                 </CommandItem>
               ))}
+            </CommandGroup>
+            <CommandGroup heading="Actions">
+              <CommandItem
+                value="ask-rag-ai assistant chat ai guide"
+                onSelect={() => {
+                  setOpen(false);
+                  setIsRAGOpen(true);
+                }}
+              >
+                <span>Ask Portfolio AI Assistant</span>
+                <CommandShortcut>{ragShortcut}</CommandShortcut>
+              </CommandItem>
+              {!isGhPages && (
+                <>
+                  <CommandItem
+                    value="admin-control-center admin console control center"
+                    onSelect={() => {
+                      setOpen(false);
+                      // next/navigation's router.push applies `basePath` itself.
+                      router.push("/admin");
+                    }}
+                  >
+                    <span>Portfolio Control Center (Admin)</span>
+                  </CommandItem>
+                  <CommandItem
+                    value="toggle-editor visual editor cms edit"
+                    onSelect={() => {
+                      setOpen(false);
+                      toggleEdit();
+                    }}
+                  >
+                    <span>{isEditing ? "Exit Editor" : "Visual Editor (CMS)"}</span>
+                    <CommandShortcut>{editShortcut}</CommandShortcut>
+                  </CommandItem>
+                </>
+              )}
+              <CommandItem
+                value="open-github"
+                onSelect={() => openExternal(site.github)}
+              >
+                <span>Open GitHub</span>
+              </CommandItem>
+              <CommandItem
+                value="toggle-theme"
+                onSelect={() => {
+                  setOpen(false);
+                  setTheme(resolvedTheme === "dark" ? "light" : "dark");
+                }}
+              >
+                <span>Toggle theme</span>
+              </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="Projects">
@@ -149,54 +201,6 @@ export function CommandMenu() {
                   <CommandShortcut className="shrink-0">{p.year || "Project"}</CommandShortcut>
                 </CommandItem>
               ))}
-            </CommandGroup>
-            <CommandSeparator />
-            <CommandGroup heading="Actions">
-              <CommandItem
-                value="ask-rag-ai"
-                onSelect={() => {
-                  setOpen(false);
-                  setIsRAGOpen(true);
-                }}
-              >
-                <span>Ask Portfolio AI Assistant</span>
-                <CommandShortcut>{ragShortcut}</CommandShortcut>
-              </CommandItem>
-              <CommandItem
-                value="admin-control-center"
-                onSelect={() => {
-                  setOpen(false);
-                  // next/navigation's router.push applies `basePath` itself.
-                  router.push("/admin");
-                }}
-              >
-                <span>Portfolio Control Center (Admin)</span>
-              </CommandItem>
-              <CommandItem
-                value="toggle-editor"
-                onSelect={() => {
-                  setOpen(false);
-                  toggleEdit();
-                }}
-              >
-                <span>{isEditing ? "Exit Editor" : "Visual Editor (CMS)"}</span>
-                <CommandShortcut>{editShortcut}</CommandShortcut>
-              </CommandItem>
-              <CommandItem
-                value="open-github"
-                onSelect={() => openExternal(site.github)}
-              >
-                <span>Open GitHub</span>
-              </CommandItem>
-              <CommandItem
-                value="toggle-theme"
-                onSelect={() => {
-                  setOpen(false);
-                  setTheme(resolvedTheme === "dark" ? "light" : "dark");
-                }}
-              >
-                <span>Toggle theme</span>
-              </CommandItem>
             </CommandGroup>
           </CommandList>
         </Command>
